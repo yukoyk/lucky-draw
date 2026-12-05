@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小幸運抽抽樂 🎲 每天的小決定 ‧ 輕鬆生活記錄</title>
+  <title>小幸運記錄本 🎲 每天的小決定 ‧ 輕鬆生活記錄</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Chiron GoRound TC (完整繁體中文圓體) + Zen Maru Gothic -->
@@ -272,6 +272,72 @@
       animation: tabFadeSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    @keyframes cuteBannerBounce {
+      0% { opacity: 0; transform: translateY(-6px) scale(0.95); }
+      65% { opacity: 1; transform: translateY(2px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-cute-switch {
+      animation: cuteBannerBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes cutePopMorph {
+      0% { opacity: 0.25; transform: scale(0.92) translateY(-4px); }
+      55% { opacity: 1; transform: scale(1.025) translateY(2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-cute-morph {
+      animation: cutePopMorph 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes headingScaleSwap {
+      0% { opacity: 0; transform: scale(0.72); }
+      60% { opacity: 1; transform: scale(1.07); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-heading-scale-swap {
+      transform-origin: left center;
+      animation: headingScaleSwap 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes headingLargeToSmall {
+      0% { opacity: 0.35; transform: scale(1.198); }
+      52% { opacity: 1; transform: scale(0.91); }
+      80% { opacity: 1; transform: scale(1.036); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-heading-to-small {
+      transform-origin: left center;
+      animation: headingLargeToSmall 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes headingSmallToLarge {
+      0% { opacity: 0.35; transform: scale(0.82); }
+      52% { opacity: 1; transform: scale(1.072); }
+      80% { opacity: 1; transform: scale(0.973); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-heading-to-large {
+      transform-origin: left center;
+      animation: headingSmallToLarge 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes iconPopIn {
+      0% { opacity: 0; transform: scale(0.42) rotate(-12deg); }
+      65% { opacity: 1; transform: scale(1.135) rotate(3.5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .animate-icon-pop {
+      opacity: 0;
+      animation: iconPopIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .animate-icon-delay-1 {
+      animation-delay: 0.07s;
+    }
+    .animate-icon-delay-2 {
+      animation-delay: 0.14s;
+    }
+
     /* Smooth Category Tab Icon Expand/Collapse & FLIP Slide */
     .combo-tab-pill {
       transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
@@ -327,12 +393,29 @@
       border-width: 0 2.2px 2.2px 0;
       transform: rotate(45deg) translate(-0.5px, -0.5px);
     }
+
+    /* Centered Number Inputs (Hide spinner arrows when not hovered/focused so numbers are dead-center) */
+    .centered-num-input {
+      text-align: center;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+    .centered-num-input:not(:hover):not(:focus)::-webkit-inner-spin-button,
+    .centered-num-input:not(:hover):not(:focus)::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .centered-num-input:hover,
+    .centered-num-input:focus {
+      appearance: auto;
+      -moz-appearance: auto;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Navigation / Header -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-borderSoft transition-colors">
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-borderSoft transition-colors">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <!-- Brand / Home Button -->
       <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
@@ -350,7 +433,7 @@
         </div>
         <div>
           <h1 class="text-lg sm:text-xl font-black tracking-tight text-cocoa flex items-center gap-1.5">
-            小幸運抽抽樂
+            小幸運記錄本
           </h1>
           <p class="text-xs text-cocoaLight font-medium">每天的小決定 ‧ 輕鬆生活記錄</p>
         </div>
@@ -439,48 +522,44 @@
     <!-- ==================== VIEW 1: HOME (TOPIC DASHBOARD) ==================== -->
     <section id="homeView" class="space-y-6">
       <!-- Welcome Banner with Integrated Collapsible Pinned Records -->
-      <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-borderSoft">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="text-center sm:text-left">
-            <h2 class="text-2xl sm:text-3xl font-black text-cocoa">今天想抽選什麼呢？✨</h2>
+      <div id="homeWelcomeBannerCard" class="bg-white rounded-3xl p-5 sm:p-7 shadow-card border border-borderSoft transition-all duration-300">
+        <div id="homeBannerHeaderRow" class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div id="homeBannerHeadingBox" class="text-center sm:text-left">
+            <h2 id="homeBannerHeading" class="text-2xl sm:text-3xl font-black text-cocoa">今天想抽選什麼呢？✨</h2>
+            <div id="homePinnedHeadingControls" class="hidden items-center gap-0.5 sm:gap-1 min-w-0">
+              <button type="button" id="homePinnedToggleBtn" onclick="toggleSection('homePinnedRecordsBody', 'homePinnedRecordsChevron')"
+                aria-label="展開或收合釘選記錄"
+                class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-transparent hover:bg-blush/70 flex items-center justify-center text-cocoaLight hover:text-primaryDark transition-colors shrink-0">
+                <span id="homePinnedRecordsChevron" style="transform: rotate(-90deg);" class="inline-flex items-center justify-center transition-transform duration-200">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+              <button type="button" id="homePinnedTopicBadge" onclick="openPinnedTopic()"
+                title="進入此主題頁面"
+                class="inline-flex items-center gap-2 text-xl sm:text-2xl font-black px-2 sm:px-2.5 py-1 rounded-2xl bg-transparent hover:bg-blush/75 text-cocoa hover:text-primaryDark border border-transparent hover:border-borderSoft transition-all min-w-0 max-w-full cursor-pointer group/badge">
+                <!-- Pinned topic emoji + title + arrow injected here -->
+              </button>
+            </div>
           </div>
-          <button onclick="openNewTopicModal()"
-            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-primary hover:bg-primaryDark text-white font-bold text-base shadow-soft active:scale-95 transition-all flex items-center justify-center gap-2 shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"/>
-              <line x1="5" y1="12" x2="19" y2="12"/>
-            </svg>
-            <span>新增抽選主題</span>
+          <button id="homeNewTopicBtn" onclick="openNewTopicModal()"
+            class="icon-tooltip-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-primary hover:bg-primaryDark text-white font-bold text-base shadow-soft active:scale-95 transition-all flex items-center justify-center gap-2 shrink-0">
+            <span id="homeNewTopicBtnInner" class="inline-flex items-center justify-center gap-2">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span id="homeNewTopicBtnText">新增抽選主題</span>
+            </span>
+            <span id="homeNewTopicTooltip" class="tooltip-text hidden sm:hidden">新增抽選主題</span>
           </button>
         </div>
 
-        <!-- Pinned Topic Records Section (Hidden when no topic is pinned) -->
-        <div id="homePinnedRecordsWrapper" class="hidden mt-5 pt-5 border-t border-borderSoft">
-          <div class="flex items-center justify-between gap-2">
-            <div onclick="toggleSection('homePinnedRecordsBody', 'homePinnedRecordsChevron')"
-              class="flex-1 flex items-center justify-between text-left cursor-pointer select-none group min-w-0">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-base sm:text-lg font-black text-cocoa flex items-center gap-1.5 shrink-0">
-                  <span>📌 抽選記錄</span>
-                </span>
-                <button type="button" id="homePinnedTopicBadge" onclick="event.stopPropagation(); openPinnedTopic()"
-                  title="點擊進入此主題"
-                  class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-blush hover:bg-primaryLight text-primaryDark transition-colors truncate cursor-pointer">
-                  <!-- Pinned topic emoji + title injected here -->
-                </button>
-              </div>
-              <span id="homePinnedRecordsChevron" style="transform: rotate(-90deg);" class="w-8 h-8 rounded-xl bg-cream group-hover:bg-blush flex items-center justify-center text-cocoaLight transition-transform duration-200 shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </span>
-            </div>
-          </div>
-
-          <div id="homePinnedRecordsBody" class="hidden mt-4">
-            <div id="homePinnedRecordsContent">
-              <!-- Read-only clean records rendered here -->
-            </div>
+        <!-- Pinned Topic Records Section (Hidden when no topic is pinned; expands below divider line) -->
+        <div id="homePinnedRecordsBody" class="hidden mt-5 pt-5 border-t border-borderSoft">
+          <div id="homePinnedRecordsContent">
+            <!-- Read-only clean records rendered here -->
           </div>
         </div>
       </div>
@@ -508,11 +587,11 @@
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
-              <!-- Custom UI Topic Dropdown Switcher as Main Title -->
+              <!-- Custom UI Topic Dropdown Switcher as Main Title (Border appears on hover) -->
               <div class="relative min-w-0 flex-initial max-w-full" id="customTopicDropdown">
                 <button type="button" onclick="toggleCustomDropdown('topicMenuList', event)"
-                  class="max-w-full bg-cream hover:bg-blush/60 border border-borderSoft rounded-2xl px-2.5 sm:px-3.5 py-1.5 text-base sm:text-xl font-black text-cocoa flex items-center gap-1.5 sm:gap-2 transition-colors focus:outline-none">
-                  <span class="truncate" id="selectedTopicDropdownLabel">午餐吃什麼</span>
+                  class="max-w-full bg-transparent hover:bg-cream border border-transparent hover:border-borderSoft rounded-2xl px-1.5 sm:px-3 py-1 text-[clamp(0.875rem,3.8vw,1.25rem)] font-black text-cocoa flex items-center gap-1 sm:gap-2 transition-colors focus:outline-none">
+                  <span class="whitespace-nowrap truncate" id="selectedTopicDropdownLabel">午餐吃什麼</span>
                   <svg class="w-4 h-4 text-primaryDark shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 12 15 18 9"/>
                   </svg>
@@ -568,12 +647,12 @@
             </div>
 
             <!-- Dynamic Slot Machine Frame (Supports Single Reel, 2-5 Split Reels, or Combo Category Reels) -->
-            <div id="slotMachineContainer" class="p-3 sm:p-4 rounded-3xl bg-blush border border-borderSoft shadow-inner">
+            <div id="slotMachineContainer" class="p-3 sm:p-4 rounded-3xl bg-blush border border-borderSoft shadow-inner relative z-0">
               <div class="slot-window rounded-2xl border-2 border-white relative">
-                <div class="absolute left-2 top-1/2 -translate-y-1/2 z-10 text-primaryDark pointer-events-none">
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 z-[1] text-primaryDark pointer-events-none">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.4c-1.1-.7-2.5.1-2.5 1.4v10.4c0 1.3 1.4 2.1 2.5 1.4l8.8-5.2c1.1-.6 1.1-2.2 0-2.8L8.5 5.4z"/></svg>
                 </div>
-                <div class="absolute right-2 top-1/2 -translate-y-1/2 z-10 text-primaryDark pointer-events-none">
+                <div class="absolute right-2 top-1/2 -translate-y-1/2 z-[1] text-primaryDark pointer-events-none">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5.4c1.1-.7 2.5.1 2.5 1.4v10.4c0 1.3-1.4 2.1-2.5 1.4l-8.8-5.2c-1.1-.6-1.1-2.2 0-2.8l8.8-5.2z"/></svg>
                 </div>
                 <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-14 border-y-2 border-borderSoft/70 pointer-events-none bg-blush/20"></div>
@@ -586,7 +665,7 @@
             </div>
 
             <!-- Winner Result Banner (Top row: drawn results; Bottom row: status + Reassign + Undo) -->
-            <div id="resultBanner" class="hidden mt-4 p-4 rounded-2xl bg-amber-50/90 border border-amber-200 animate-pop space-y-3">
+            <div id="resultBanner" class="hidden mt-4 p-4 rounded-2xl bg-amber-50/90 border border-amber-200 animate-pop space-y-3 relative z-30">
               <!-- Top Row: Badge + Horizontal Results -->
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
@@ -612,7 +691,7 @@
                         <polyline points="6 9 12 15 18 9"/>
                       </svg>
                     </button>
-                    <div id="reassignResultDestMenu" class="hidden absolute right-0 bottom-full mb-1.5 w-44 bg-white rounded-2xl p-1.5 shadow-xl border border-borderSoft z-40 max-h-52 overflow-y-auto animate-pop">
+                    <div id="reassignResultDestMenu" class="hidden absolute right-0 bottom-full mb-1.5 w-44 bg-white rounded-2xl p-1.5 shadow-xl border border-borderSoft z-50 max-h-52 overflow-y-auto animate-pop">
                       <!-- Populated dynamically -->
                     </div>
                   </div>
@@ -657,7 +736,12 @@
                 <div id="drawCountSettingRow" class="flex items-center justify-between gap-3 bg-cream p-3.5 rounded-2xl border border-borderSoft/60">
                   <div>
                     <div class="font-bold text-sm text-cocoa flex items-center gap-1.5">
-                      <span>🎯 每次抽出</span>
+                      <svg class="w-4 h-4 text-primaryDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="6"/>
+                        <circle cx="12" cy="12" r="2"/>
+                      </svg>
+                      <span>每次抽出</span>
                     </div>
                     <p class="text-xs text-cocoaLight mt-0.5">輸入單次要隨機抽出的項目數量</p>
                   </div>
@@ -665,16 +749,22 @@
                     <input id="drawCountInput" type="number" min="1" step="1" value="1"
                       onchange="handleDrawCountChange(this.value)"
                       oninput="handleDrawCountChange(this.value)"
-                      class="w-20 bg-white border border-borderSoft rounded-xl px-3 py-1.5 text-center text-sm font-black text-cocoa focus:outline-none focus:ring-2 focus:ring-primary" />
+                      class="centered-num-input w-20 bg-white border border-borderSoft rounded-xl px-3 py-1.5 text-center text-sm font-black text-cocoa focus:outline-none focus:ring-2 focus:ring-primary" />
                     <span class="text-xs font-bold text-cocoaLight">個</span>
                   </div>
                 </div>
 
                 <!-- 2. 重複抽選 -->
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 bg-cream p-3.5 rounded-2xl border border-borderSoft/60">
-                  <div>
-                    <div class="flex items-center gap-2 font-bold text-sm text-cocoa">
-                      <span>🔄 重複抽選</span>
+                <div class="flex flex-row items-center justify-between gap-2.5 bg-cream p-3.5 rounded-2xl border border-borderSoft/60">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 font-bold text-sm text-cocoa">
+                      <svg class="w-4 h-4 text-primaryDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="17 1 21 5 17 9"/>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                        <polyline points="7 23 3 19 7 15"/>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                      </svg>
+                      <span>重複抽選</span>
                     </div>
                     <p id="modeDescription" class="text-xs text-cocoaLight mt-0.5">
                       抽過的項目會暫時移出，避免重複抽到。
@@ -682,23 +772,29 @@
                   </div>
 
                   <button id="excludeModeToggle" onclick="toggleExcludeMode()" role="switch"
-                    class="relative inline-flex h-9 w-44 shrink-0 cursor-pointer rounded-full border-2 border-borderSoft bg-white p-1 transition-colors duration-200 focus:outline-none shadow-2xs">
+                    class="relative inline-flex h-9 w-36 sm:w-44 shrink-0 cursor-pointer rounded-full border-2 border-borderSoft bg-white p-1 transition-colors duration-200 focus:outline-none shadow-2xs">
                     <span id="toggleKnob"
-                      class="pointer-events-none inline-block h-6 w-20 transform rounded-full bg-primary shadow transition duration-200 ease-in-out">
+                      class="pointer-events-none inline-block h-6 w-[66px] sm:w-20 transform rounded-full bg-primary shadow transition duration-200 ease-in-out">
                     </span>
-                    <span class="absolute inset-0 flex items-center justify-around text-xs font-bold pointer-events-none">
-                      <span id="labelExclude" class="text-white transition-colors">抽後排除</span>
-                      <span id="labelKeep" class="text-cocoaLight transition-colors">抽後保留</span>
+                    <span class="absolute inset-0 flex items-center justify-around text-[11px] sm:text-xs font-bold pointer-events-none whitespace-nowrap">
+                      <span id="labelExclude" class="text-white transition-colors whitespace-nowrap">抽後排除</span>
+                      <span id="labelKeep" class="text-cocoaLight transition-colors whitespace-nowrap">抽後保留</span>
                     </span>
                   </button>
                 </div>
 
                 <!-- 3. 結果記錄 & 記錄到 (Combined Card) -->
                 <div class="bg-cream p-3.5 rounded-2xl border border-borderSoft/60 space-y-3">
-                  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
-                    <div>
-                      <div class="flex items-center gap-2 font-bold text-sm text-cocoa">
-                        <span>📝 結果記錄</span>
+                  <div class="flex flex-row items-center justify-between gap-2.5">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-1.5 font-bold text-sm text-cocoa">
+                        <svg class="w-4 h-4 text-primaryDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                          <polyline points="14 2 14 8 20 8"/>
+                          <line x1="16" y1="13" x2="8" y2="13"/>
+                          <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                        <span>結果記錄</span>
                       </div>
                       <p id="autoLogDesc" class="text-xs text-cocoaLight mt-0.5">
                         抽出結果後自動加入下方紀錄區。
@@ -706,13 +802,13 @@
                     </div>
 
                     <button id="autoLogToggle" onclick="toggleAutoLog()" role="switch"
-                      class="relative inline-flex h-9 w-44 shrink-0 cursor-pointer rounded-full border-2 border-borderSoft bg-white p-1 transition-colors duration-200 focus:outline-none shadow-2xs">
+                      class="relative inline-flex h-9 w-36 sm:w-44 shrink-0 cursor-pointer rounded-full border-2 border-borderSoft bg-white p-1 transition-colors duration-200 focus:outline-none shadow-2xs">
                       <span id="autoLogKnob"
-                        class="pointer-events-none inline-block h-6 w-20 transform rounded-full bg-primary shadow transition duration-200 ease-in-out">
+                        class="pointer-events-none inline-block h-6 w-[66px] sm:w-20 transform rounded-full bg-primary shadow transition duration-200 ease-in-out">
                       </span>
-                      <span class="absolute inset-0 flex items-center justify-around text-xs font-bold pointer-events-none">
-                        <span id="labelAutoOn" class="text-white transition-colors">自動記錄</span>
-                        <span id="labelAutoOff" class="text-cocoaLight transition-colors">不記錄</span>
+                      <span class="absolute inset-0 flex items-center justify-around text-[11px] sm:text-xs font-bold pointer-events-none whitespace-nowrap">
+                        <span id="labelAutoOn" class="text-white transition-colors whitespace-nowrap">自動記錄</span>
+                        <span id="labelAutoOff" class="text-cocoaLight transition-colors whitespace-nowrap">不記錄</span>
                       </span>
                     </button>
                   </div>
@@ -721,7 +817,11 @@
                   <div id="preDrawTargetWrapper" class="pt-2.5 border-t border-borderSoft/60 space-y-2.5 transition-opacity">
                     <div class="flex items-center justify-between gap-3">
                       <span class="text-xs font-bold text-cocoa flex items-center gap-1.5">
-                        <span>📌 記錄到</span>
+                        <svg class="w-3.5 h-3.5 text-primaryDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 17v5"/>
+                          <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+                        </svg>
+                        <span>記錄到</span>
                       </span>
                       <div class="relative flex-1 max-w-[200px]" id="targetDestDropdown">
                         <button type="button" onclick="toggleCustomDropdown('targetDestMenu', event)"
@@ -740,19 +840,25 @@
                     <!-- Combo Mode Extra Record Settings -->
                     <div id="comboRecordSettingsBox" class="hidden pt-2.5 border-t border-dashed border-borderSoft/70 space-y-2.5">
                       <!-- Toggle: Prefix Category Name -->
-                      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
-                        <div>
-                          <div class="text-xs font-bold text-cocoa">🏷️ 標記分類名稱</div>
+                      <div class="flex flex-row items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                          <div class="text-xs font-bold text-cocoa flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-primaryDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                              <line x1="7" y1="7" x2="7.01" y2="7"/>
+                            </svg>
+                            <span>標記分類名稱</span>
+                          </div>
                           <div class="text-[11px] text-cocoaLight">記錄結果時在項目旁附上分類標籤</div>
                         </div>
                         <button id="comboShowCatToggle" type="button" onclick="toggleComboShowCategory()" role="switch"
-                          class="relative inline-flex h-9 w-44 shrink-0 cursor-pointer rounded-full border-2 border-borderSoft bg-white p-1 transition-colors duration-200 focus:outline-none shadow-2xs">
+                          class="relative inline-flex h-9 w-36 sm:w-44 shrink-0 cursor-pointer rounded-full border-2 border-borderSoft bg-white p-1 transition-colors duration-200 focus:outline-none shadow-2xs">
                           <span id="comboShowCatKnob"
-                            class="pointer-events-none inline-block h-6 w-20 transform rounded-full bg-primary shadow transition duration-200 ease-in-out">
+                            class="pointer-events-none inline-block h-6 w-[66px] sm:w-20 transform rounded-full bg-primary shadow transition duration-200 ease-in-out">
                           </span>
-                          <span class="absolute inset-0 flex items-center justify-around text-xs font-bold pointer-events-none">
-                            <span id="labelComboCatOn" class="text-white transition-colors">標記</span>
-                            <span id="labelComboCatOff" class="text-cocoaLight transition-colors">不標記</span>
+                          <span class="absolute inset-0 flex items-center justify-around text-[11px] sm:text-xs font-bold pointer-events-none whitespace-nowrap">
+                            <span id="labelComboCatOn" class="text-white transition-colors whitespace-nowrap">標記</span>
+                            <span id="labelComboCatOff" class="text-cocoaLight transition-colors whitespace-nowrap">不標記</span>
                           </span>
                         </button>
                       </div>
@@ -760,12 +866,18 @@
                       <!-- Single List Joiner Input (Shown when combo + single recordMode) -->
                       <div id="comboJoinerSettingRow" class="hidden flex items-center justify-between gap-2">
                         <div>
-                          <div class="text-xs font-bold text-cocoa">🔗 項目連接符號</div>
-                          <div class="text-[11px] text-cocoaLight">留空代表直接相連不加任何符號</div>
+                          <div class="text-xs font-bold text-cocoa flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-primaryDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                            </svg>
+                            <span>項目連接符號</span>
+                          </div>
+                          <div class="text-[11px] text-cocoaLight">單一列表組合結果之間的分隔符號</div>
                         </div>
-                        <input id="comboJoinerInput" type="text" placeholder="留空不分隔"
+                        <input id="comboJoinerInput" type="text" maxlength="8" placeholder="例如：＋"
                           oninput="updateComboJoiner(this.value)"
-                          class="w-24 bg-white border border-borderSoft rounded-xl px-2.5 py-1 text-center text-xs font-bold text-cocoa placeholder-stone-300 focus:outline-none focus:ring-2 focus:ring-primary" />
+                          class="w-24 bg-white border border-borderSoft rounded-xl px-2.5 py-1 text-center text-xs font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-primary" />
                       </div>
                     </div>
                   </div>
@@ -775,100 +887,151 @@
           </div>
         </div>
 
-        <!-- RIGHT COLUMN (5 cols): COLLAPSIBLE ITEM POOL MANAGER -->
-        <div class="md:col-span-5 bg-white rounded-3xl p-4 sm:p-5 lg:p-6 shadow-card border border-borderSoft min-w-0">
-          <!-- Collapsible Header -->
-          <div class="flex items-center justify-between gap-2">
-            <button type="button" onclick="toggleSection('itemsPoolBody', 'itemsPoolChevron')"
-              class="flex-1 flex items-center justify-between text-left focus:outline-none group">
-              <h3 class="text-lg font-black text-cocoa flex items-center gap-2">
+        <!-- RIGHT COLUMN (5 cols): ITEM POOL MANAGER -->
+        <div class="md:col-span-5 space-y-5 min-w-0">
+          <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-borderSoft">
+            <button type="button" onclick="toggleSection('poolManagerBody', 'poolManagerChevron')"
+              class="w-full flex items-center justify-between gap-2 text-left focus:outline-none group">
+              <h3 class="text-base sm:text-lg font-black text-cocoa flex items-center gap-2">
                 <span>📋 抽選項目清單</span>
               </h3>
-              <span id="itemsPoolChevron" class="w-8 h-8 rounded-xl bg-cream group-hover:bg-blush flex items-center justify-center text-cocoaLight transition-transform duration-200">
+              <span id="poolManagerChevron" class="w-8 h-8 rounded-xl bg-cream group-hover:bg-blush flex items-center justify-center text-cocoaLight transition-transform duration-200 shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="6 9 12 15 18 9"/>
                 </svg>
               </span>
             </button>
-          </div>
 
-          <!-- Collapsible Body -->
-          <div id="itemsPoolBody" class="mt-4 space-y-3.5">
-            <!-- Simplified Combo Mode Category Tabs (No outer box, inline edit/delete icons + adjacent '+' icon) -->
-            <div id="comboPoolControls" class="hidden">
-              <div id="poolCategoryTabs" class="flex flex-wrap items-center gap-1.5">
-                <!-- Category tabs + '+' button injected dynamically -->
+            <div id="poolManagerBody" class="mt-4 space-y-4">
+              <!-- Combo Mode Category Tabs (Hidden in Basic Mode) -->
+              <div id="comboPoolControls" class="hidden space-y-2">
+                <div id="poolCategoryTabs" class="flex flex-wrap items-center gap-1.5">
+                  <!-- Category tabs injected dynamically -->
+                </div>
               </div>
-            </div>
 
-            <!-- Add Item Input -->
-            <div class="space-y-2">
-              <div class="flex items-center gap-2 w-full">
-                <input id="newItemInput" type="text" placeholder="輸入項目名稱..."
-                  onkeydown="if(event.key === 'Enter') addSingleItem()"
-                  class="flex-1 min-w-0 w-full bg-cream border border-borderSoft rounded-2xl px-4 py-2.5 text-sm font-medium text-cocoa placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-primary" />
-                <button onclick="addSingleItem()"
-                  class="px-4 py-2.5 rounded-2xl bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-xs active:scale-95 transition-all shrink-0">
-                  新增
-                </button>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-                <div class="flex items-center gap-2">
-                  <button onclick="openBulkAddModal()" class="text-[11px] font-bold text-primaryDark hover:underline">
-                    ✎ 批量編輯多個項目
+              <!-- Add Item Input with Integrated Number Range Tool Icon -->
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 w-full">
+                  <div class="relative flex-1 min-w-0 flex items-center">
+                    <input id="newItemInput" type="text" placeholder="輸入項目名稱..."
+                      onkeydown="if(event.key === 'Enter') addSingleItem()"
+                      class="w-full bg-cream border border-borderSoft rounded-2xl pl-4 pr-10 py-2.5 text-sm font-medium text-cocoa placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+                    <button type="button" id="numberRangeTriggerBtn" onclick="toggleNumberRangePopover(event)"
+                      class="icon-tooltip-btn absolute right-1.5 w-7 h-7 rounded-xl bg-white hover:bg-blush text-cocoaLight hover:text-primaryDark border border-borderSoft/80 flex items-center justify-center transition-colors">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="9" x2="20" y2="9"/>
+                        <line x1="4" y1="15" x2="20" y2="15"/>
+                        <line x1="10" y1="3" x2="8" y2="21"/>
+                        <line x1="16" y1="3" x2="14" y2="21"/>
+                      </svg>
+                      <span class="tooltip-text">數字範圍產生器</span>
+                    </button>
+
+                    <!-- Number Range Generator Popover -->
+                    <div id="numberRangePopover" onclick="event.stopPropagation()"
+                      class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl p-3.5 shadow-xl border border-borderSoft z-40 animate-pop space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-cocoa flex items-center gap-1.5">
+                          <svg class="w-3.5 h-3.5 text-primaryDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="9" x2="20" y2="9"/>
+                            <line x1="4" y1="15" x2="20" y2="15"/>
+                            <line x1="10" y1="3" x2="8" y2="21"/>
+                            <line x1="16" y1="3" x2="14" y2="21"/>
+                          </svg>
+                          <span>新增數字範圍</span>
+                        </span>
+                        <button type="button" onclick="closeAllDropdowns()" class="text-xs text-cocoaLight hover:text-cocoa font-bold">✕</button>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <input id="rangeStartInput" type="number" step="1" placeholder="首數字"
+                          onkeydown="if(event.key === 'Enter') applyNumberRangeItems()"
+                          class="centered-num-input w-full bg-cream border border-borderSoft rounded-xl px-2.5 py-1.5 text-center text-sm font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-primary" />
+                        <span class="text-xs font-black text-cocoaLight shrink-0">至</span>
+                        <input id="rangeEndInput" type="number" step="1" placeholder="尾數字"
+                          onkeydown="if(event.key === 'Enter') applyNumberRangeItems()"
+                          class="centered-num-input w-full bg-cream border border-borderSoft rounded-xl px-2.5 py-1.5 text-center text-sm font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-primary" />
+                      </div>
+                      <div class="flex items-center justify-end gap-1.5">
+                        <button type="button" onclick="closeAllDropdowns()"
+                          class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-cocoa text-xs font-bold transition-colors">
+                          取消
+                        </button>
+                        <button type="button" onclick="applyNumberRangeItems()"
+                          class="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-primaryDark text-white text-xs font-bold shadow-2xs transition-colors">
+                          新增
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <button onclick="addSingleItem()"
+                    class="px-4 py-2.5 rounded-2xl bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow-xs active:scale-95 transition-all shrink-0">
+                    新增
                   </button>
                 </div>
-
-                <div class="flex items-center gap-2">
-                  <!-- Item Box Size Slider (Max = current default size 4) -->
-                  <div class="flex items-center gap-1.5 bg-cream px-2.5 py-1 rounded-xl border border-borderSoft/70" title="調整項目清單文字框大小">
-                    <span class="text-[10px] font-bold text-cocoaLight select-none">A</span>
-                    <input id="poolItemSizeSlider" type="range" min="1" max="4" step="1" value="4"
-                      oninput="updatePoolItemSize(this.value)"
-                      class="w-14 sm:w-16 h-1.5 bg-borderSoft rounded-lg appearance-none cursor-pointer accent-primary" />
-                    <span class="text-xs font-black text-cocoa select-none">A</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                  <div class="flex items-center gap-2">
+                    <button onclick="openBulkAddModal()" class="text-[11px] font-bold text-primaryDark hover:underline">
+                      ✎ 批量編輯
+                    </button>
                   </div>
 
-                  <!-- Undo Delete Item Button (Max 3 steps) -->
-                  <button id="undoDeletePoolItemBtn" onclick="undoDeletePoolItem()" disabled
-                    class="icon-tooltip-btn p-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 disabled:opacity-35 disabled:pointer-events-none text-amber-700 border border-amber-200/80 transition-colors">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 7v6h6"/>
-                      <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
-                    </svg>
-                    <span class="tooltip-text" id="undoPoolTooltipText">復原上一步刪除</span>
-                  </button>
+                  <div class="flex items-center gap-2">
+                    <!-- Item Box Size Slider (Default = 1) -->
+                    <div class="flex items-center gap-1.5 bg-cream px-2.5 py-1 rounded-xl border border-borderSoft/70" title="調整項目清單文字框大小">
+                      <span class="text-[10px] font-bold text-cocoaLight select-none">A</span>
+                      <input id="poolItemSizeSlider" type="range" min="1" max="4" step="1" value="1"
+                        oninput="updatePoolItemSize(this.value)"
+                        class="w-14 sm:w-16 h-1.5 bg-borderSoft rounded-lg appearance-none cursor-pointer accent-primary" />
+                      <span class="text-xs font-black text-cocoaLight select-none">A</span>
+                    </div>
 
-                  <!-- Trash Can Icon Only (Delete all items in current category or basic pool) -->
-                  <button onclick="confirmClearPoolItems()"
-                    class="icon-tooltip-btn p-1.5 rounded-xl bg-rose-50/70 hover:bg-rose-100 text-rose-500 border border-rose-200/70 transition-colors">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="3 6 5 6 21 6"/>
-                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                    </svg>
-                    <span class="tooltip-text" id="clearPoolTooltipText">清空此清單項目</span>
-                  </button>
+                    <!-- Undo Delete Item Button (Max 3 steps) -->
+                    <button id="undoDeletePoolItemBtn" onclick="undoDeletePoolItem()" disabled
+                      class="icon-tooltip-btn p-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 disabled:opacity-35 disabled:pointer-events-none text-amber-700 border border-amber-200/80 transition-colors">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7v6h6"/>
+                        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+                      </svg>
+                      <span class="tooltip-text" id="undoPoolTooltipText">復原上一步刪除</span>
+                    </button>
+
+                    <!-- Trash Can Icon Only (Delete all items in current category or basic pool) -->
+                    <button onclick="confirmClearPoolItems()"
+                      class="icon-tooltip-btn p-1.5 rounded-xl bg-rose-50/70 hover:bg-rose-100 text-rose-500 border border-rose-200/70 transition-colors">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                      <span class="tooltip-text" id="clearPoolTooltipText">清空此清單項目</span>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Active Items List -->
-            <div id="activeItemsList" class="max-h-64 overflow-y-auto pr-1 space-y-2">
-              <!-- Active items rendered here -->
-            </div>
-
-            <!-- Excluded Items Section -->
-            <div id="excludedSection" class="hidden pt-2 border-t border-dashed border-stone-200 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-cocoaLight flex items-center gap-1.5">
-                  <span>💤 已抽出（暫時排除中）</span>
-                </span>
-                <button onclick="restoreAllExcluded()" class="px-2 py-0.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold transition-colors">
-                  ↺ 全部恢復
-                </button>
+              <!-- Active Items List -->
+              <div id="activeItemsList" class="max-h-64 overflow-y-auto pr-1 space-y-2">
+                <!-- Active items rendered here -->
               </div>
-              <div id="excludedItemsList" class="max-h-20 overflow-y-auto pr-1 space-y-1">
-                <!-- Excluded items rendered here -->
+
+              <!-- Excluded Items Section -->
+              <div id="excludedSection" class="hidden pt-2 border-t border-dashed border-stone-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-cocoaLight flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-cocoaLight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                      <line x1="1" y1="1" x2="23" y2="23"/>
+                    </svg>
+                    <span>已抽出（暫時排除中）</span>
+                  </span>
+                  <button onclick="restoreAllExcluded()" class="px-2 py-0.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold transition-colors">
+                    ↺ 全部恢復
+                  </button>
+                </div>
+                <div id="excludedItemsList" class="max-h-20 overflow-y-auto pr-1 space-y-1">
+                  <!-- Excluded items rendered here -->
+                </div>
               </div>
             </div>
           </div>
@@ -900,13 +1063,41 @@
               <input id="recordItemSizeSlider" type="range" min="1" max="4" step="1" value="1"
                 oninput="updateRecordItemSize(this.value)"
                 class="w-14 sm:w-16 h-1.5 bg-borderSoft rounded-lg appearance-none cursor-pointer accent-primary" />
-              <span class="text-xs font-black text-cocoa select-none">A</span>
+              <span class="text-xs font-black text-cocoaLight select-none">A</span>
             </div>
 
             <button id="addCategoryBtn" onclick="openAddCategoryModal()"
               class="hidden px-3.5 py-2 rounded-2xl bg-mint/70 hover:bg-mint text-emerald-900 font-bold text-xs transition-colors flex items-center gap-1.5">
               <span>＋ 新增分類</span>
             </button>
+
+            <!-- Record Version Switcher & New Blank Version Icon Button -->
+            <div class="relative" id="recordVersionWrapper">
+              <button type="button" id="recordVersionTriggerBtn" onclick="toggleRecordVersionPopover(event)"
+                class="icon-tooltip-btn w-9 h-9 rounded-2xl bg-cream hover:bg-blush text-cocoaLight hover:text-primaryDark border border-borderSoft flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                  <polyline points="2 17 12 22 22 17"/>
+                  <polyline points="2 12 12 17 22 12"/>
+                </svg>
+                <span class="tooltip-text">紀錄版本</span>
+              </button>
+
+              <!-- Record Versions Popover (Smart edge-clamped positioning via JS) -->
+              <div id="recordVersionPopover" onclick="event.stopPropagation()"
+                class="hidden fixed w-72 sm:w-80 bg-white rounded-2xl p-3 shadow-xl border border-borderSoft z-50 animate-pop space-y-2.5">
+                <div class="flex items-center justify-between gap-2 px-1">
+                  <span class="text-xs font-black text-cocoa">📚 記錄版本清單</span>
+                  <button type="button" onclick="createNewRecordVersion()"
+                    class="px-2.5 py-1 rounded-xl bg-primary hover:bg-primaryDark text-white text-xs font-bold shadow-2xs transition-colors flex items-center gap-1 shrink-0">
+                    <span>＋ 新增版本</span>
+                  </button>
+                </div>
+                <div id="recordVersionsList" class="max-h-60 overflow-y-auto space-y-1.5 pr-0.5">
+                  <!-- Version rows populated dynamically -->
+                </div>
+              </div>
+            </div>
 
             <!-- Export List Icon Button -->
             <button onclick="openExportRecordsModal()"
@@ -954,15 +1145,17 @@
 
   <!-- Global Footer on Every View -->
   <footer class="py-6 px-4 text-center space-y-2">
-    <div id="homeFooterBackupBar" class="hidden flex flex-wrap items-center justify-center gap-2.5 text-xs text-cocoaLight">
-      <span>✨ 所有設定與紀錄皆自動儲存在瀏覽器中・免登入即可使用</span>
-      <span>•</span>
-      <button onclick="exportBackupData()" class="underline hover:text-primaryDark transition-colors">匯出備份檔</button>
-      <span>•</span>
-      <label class="underline hover:text-primaryDark transition-colors cursor-pointer">
-        匯入備份檔
-        <input type="file" accept=".json" onchange="importBackupData(event)" class="hidden" />
-      </label>
+    <div id="homeFooterBackupBar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-xs text-cocoaLight">
+      <span>✨ 設定與紀錄將自動儲存在瀏覽器中</span>
+      <span class="hidden sm:inline">•</span>
+      <span class="inline-flex items-center gap-2.5 shrink-0">
+        <button onclick="exportBackupData()" class="underline hover:text-primaryDark transition-colors">匯出備份檔</button>
+        <span>•</span>
+        <label class="underline hover:text-primaryDark transition-colors cursor-pointer">
+          匯入備份檔
+          <input type="file" accept=".json" onchange="importBackupData(event)" class="hidden" />
+        </label>
+      </span>
     </div>
     <div class="text-xs font-bold text-cocoaLight/80 tracking-wide">
       Yuko's Toolbox
@@ -972,7 +1165,7 @@
   <!-- ==================== MODALS & TOASTS ==================== -->
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
     <div class="px-5 py-3 rounded-2xl bg-cocoa text-white text-sm font-bold shadow-lg flex items-center gap-2">
       <span id="toastIcon">✨</span>
       <span id="toastMsg">已儲存</span>
@@ -980,7 +1173,7 @@
   </div>
 
   <!-- Modal: Create / Edit Topic -->
-  <div id="topicModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
+  <div id="topicModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-borderSoft animate-pop space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="topicModalTitle" class="text-xl font-black text-cocoa">新增抽選主題</h3>
@@ -990,7 +1183,13 @@
       <div class="space-y-3.5">
         <!-- Card Section 1: Topic Name & Emoji -->
         <div class="relative bg-cream/80 p-4 rounded-2xl border border-borderSoft/80">
-          <label class="block text-xs font-black text-cocoa mb-2">🏷️ 主題名稱與圖示</label>
+          <label class="flex items-center gap-1.5 text-xs font-black text-cocoa mb-2">
+            <svg class="w-3.5 h-3.5 text-primaryDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+            <span>主題名稱與圖示</span>
+          </label>
           <div class="flex items-center gap-3 w-full">
             <button type="button" id="modalEmojiTriggerBtn" onclick="toggleModalEmojiPopover(event)"
               class="w-12 h-12 rounded-full aspect-square shrink-0 bg-blush hover:bg-primaryLight border-2 border-borderSoft flex items-center justify-center text-2xl shadow-2xs transition-transform active:scale-95"
@@ -1003,7 +1202,7 @@
           </div>
 
           <!-- Floating Emoji Picker Popover (Shown only when clicking the Emoji button, keeps original 32 choices) -->
-          <div id="modalEmojiPopover" class="hidden absolute left-4 mt-2 w-72 bg-white rounded-2xl p-3 shadow-xl border border-borderSoft z-50 animate-pop">
+          <div id="modalEmojiPopover" onclick="event.stopPropagation()" class="hidden absolute left-4 mt-2 w-72 bg-white rounded-2xl p-3 shadow-xl border border-borderSoft z-50 animate-pop">
             <div class="text-[11px] font-bold text-cocoaLight mb-2 px-1">選擇一個可愛圖示</div>
             <div id="emojiPicker" class="grid grid-cols-8 gap-1 max-h-44 overflow-y-auto">
               <!-- Emoji buttons injected -->
@@ -1013,20 +1212,30 @@
 
         <!-- Card Section 2: Pool Mode Selection (Basic Mode vs Category Combo Mode) -->
         <div class="bg-cream/80 p-4 rounded-2xl border border-borderSoft/80">
-          <label class="block text-xs font-black text-cocoa mb-2">🎰 抽選項目清單模式</label>
+          <label class="flex items-center gap-1.5 text-xs font-black text-cocoa mb-2">
+            <svg class="w-3.5 h-3.5 text-primaryDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            <span>抽選項目清單模式</span>
+          </label>
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" onclick="selectModalPoolMode('basic')" data-pool-mode="basic"
-              class="pool-mode-btn flex flex-col items-start p-3 rounded-2xl border-2 border-primary bg-white text-left transition-all shadow-2xs">
+              class="pool-mode-btn flex flex-col items-start p-3 rounded-2xl border-2 border-primary bg-blush/35 hover:bg-blush/60 text-left transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:border-primary">
               <div class="text-sm font-black text-cocoa flex items-center gap-1.5">
-                <span>🎯</span><span>基本模式</span>
+                <span>🎲</span><span>基本模式</span>
               </div>
               <div class="text-[11px] text-cocoaLight mt-1 leading-snug">單一清單，可自由設定每次抽出多個</div>
             </button>
 
             <button type="button" onclick="selectModalPoolMode('combo')" data-pool-mode="combo"
-              class="pool-mode-btn flex flex-col items-start p-3 rounded-2xl border-2 border-borderSoft bg-white/70 hover:bg-white text-left transition-all">
+              class="pool-mode-btn flex flex-col items-start p-3 rounded-2xl border-2 border-borderSoft bg-white/80 hover:bg-blush/55 text-left transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:border-primary">
               <div class="text-sm font-black text-cocoa flex items-center gap-1.5">
-                <span>🍱</span><span>分類組合模式</span>
+                <span>🧩</span><span>分類組合模式</span>
               </div>
               <div class="text-[11px] text-cocoaLight mt-1 leading-snug">最多 5 組分類，每組各抽 1 個並組合</div>
             </button>
@@ -1035,24 +1244,32 @@
 
         <!-- Card Section 3: Record Mode Selection (Horizontal 3-column layout) -->
         <div class="bg-cream/80 p-4 rounded-2xl border border-borderSoft/80">
-          <label class="block text-xs font-black text-cocoa mb-2">📅 抽選結果記錄模式</label>
+          <label class="flex items-center gap-1.5 text-xs font-black text-cocoa mb-2">
+            <svg class="w-3.5 h-3.5 text-primaryDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>抽選結果記錄模式</span>
+          </label>
           <div class="grid grid-cols-3 gap-2" id="recordModeOptions">
             <button type="button" onclick="selectModalRecordMode('weekly')" data-mode="weekly"
-              class="record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-primary bg-white text-center transition-all shadow-2xs">
+              class="record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-primary bg-blush/35 hover:bg-blush/60 text-center transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:border-primary">
               <span class="text-lg mb-1">📅</span>
               <div class="text-xs font-black text-cocoa">按星期記錄</div>
               <div class="text-[10px] text-cocoaLight mt-0.5 leading-tight">週一至週日</div>
             </button>
 
             <button type="button" onclick="selectModalRecordMode('single')" data-mode="single"
-              class="record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-borderSoft bg-white/70 hover:bg-white text-center transition-all">
+              class="record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-borderSoft bg-white/80 hover:bg-blush/55 text-center transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:border-primary">
               <span class="text-lg mb-1">📝</span>
               <div class="text-xs font-black text-cocoa">單一列表</div>
               <div class="text-[10px] text-cocoaLight mt-0.5 leading-tight">集中同清單</div>
             </button>
 
             <button type="button" onclick="selectModalRecordMode('custom')" data-mode="custom"
-              class="record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-borderSoft bg-white/70 hover:bg-white text-center transition-all">
+              class="record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-borderSoft bg-white/80 hover:bg-blush/55 text-center transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:border-primary">
               <span class="text-lg mb-1">🗂️</span>
               <div class="text-xs font-black text-cocoa">自訂分類</div>
               <div class="text-[10px] text-cocoaLight mt-0.5 leading-tight">自由建分組</div>
@@ -1078,7 +1295,7 @@
   </div>
 
   <!-- Modal: Bulk Edit Items -->
-  <div id="bulkAddModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
+  <div id="bulkAddModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-borderSoft animate-pop space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-black text-cocoa">📋 批量編輯項目清單</h3>
@@ -1095,7 +1312,7 @@
   </div>
 
   <!-- Modal: Manual Record Entry (Supports BOTH Custom Text with Category Prefix & Checking Existing Pool Items) -->
-  <div id="manualEntryModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
+  <div id="manualEntryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-borderSoft animate-pop space-y-4 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between shrink-0">
         <h3 id="manualEntryModalTitle" class="text-lg font-black text-cocoa">新增紀錄</h3>
@@ -1145,7 +1362,7 @@
   </div>
 
   <!-- Modal: Add / Rename Custom Category -->
-  <div id="categoryModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
+  <div id="categoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-borderSoft animate-pop space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="categoryModalTitle" class="text-lg font-black text-cocoa">新增分類清單</h3>
@@ -1162,7 +1379,7 @@
   </div>
 
   <!-- Modal: Export Records as Simple List -->
-  <div id="exportRecordsModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
+  <div id="exportRecordsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-borderSoft animate-pop space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-black text-cocoa">📄 匯出抽選紀錄清單</h3>
@@ -1170,11 +1387,14 @@
       </div>
       <textarea id="exportRecordsTextarea" rows="8" readonly
         class="w-full bg-cream border border-borderSoft rounded-2xl p-3.5 text-sm font-medium text-cocoa focus:outline-none leading-relaxed"></textarea>
-      <div class="flex items-center justify-end gap-2">
-        <button onclick="downloadRecordsTxt()" class="px-4 py-2.5 rounded-2xl bg-blush hover:bg-primaryLight text-primaryDark text-sm font-bold transition-colors">
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button onclick="downloadRecordsCsv()" class="px-3.5 py-2.5 rounded-2xl bg-cream hover:bg-blush text-cocoa border border-borderSoft text-sm font-bold transition-colors">
+          下載 .csv 檔
+        </button>
+        <button onclick="downloadRecordsTxt()" class="px-3.5 py-2.5 rounded-2xl bg-blush hover:bg-primaryLight text-primaryDark text-sm font-bold transition-colors">
           下載 .txt 檔
         </button>
-        <button onclick="copyExportedRecords()" class="px-5 py-2.5 rounded-2xl bg-primary hover:bg-primaryDark text-white text-sm font-bold shadow-xs transition-colors">
+        <button onclick="copyExportedRecords()" class="px-4 py-2.5 rounded-2xl bg-primary hover:bg-primaryDark text-white text-sm font-bold shadow-xs transition-colors">
           一鍵複製文字
         </button>
       </div>
@@ -1182,14 +1402,14 @@
   </div>
 
   <!-- Custom Confirmation Dialog -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
+  <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-borderSoft animate-pop space-y-4 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center text-2xl mx-auto">
+      <div id="confirmIcon" class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center text-2xl mx-auto">
         🤔
       </div>
       <h3 id="confirmTitle" class="text-lg font-black text-cocoa">確定要清除嗎？</h3>
       <p id="confirmMessage" class="text-sm text-cocoaLight">清除後將無法復原喔！</p>
-      <div class="flex justify-center gap-3 pt-2">
+      <div id="confirmActionsRow" class="flex justify-center gap-3 pt-2">
         <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-cocoa text-sm font-bold">先不要</button>
         <button id="confirmYesBtn" class="flex-1 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold shadow-xs">確定執行</button>
       </div>
@@ -1211,7 +1431,7 @@
     let appState = {
       colorTheme: 'peach',
       soundEnabled: true,
-      poolItemSize: 4,
+      poolItemSize: 1,
       recordItemSize: 1,
       activeTopicId: null,
       pinnedTopicId: null,
@@ -1231,11 +1451,48 @@
     let editingPoolItemId = null;
     let editingPoolCatTabId = null;
     let editingRecordKey = null; // e.g., `${bucketId}::${entryId}`
+    let editingVersionId = null;
     let deletedPoolHistory = []; // Stack up to 3 deleted items for undo
     let expandedPinnedBuckets = {}; // Tracks expanded state for entries on home pinned card
     let expandedRecordBuckets = {}; // Tracks expanded state for entries on topic records card
     let lastDrawRecord = null;
     let confirmCallback = null;
+
+    function formatVersionTimestamp(dateObj = new Date()) {
+      const yyyy = String(dateObj.getFullYear());
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const hh = String(dateObj.getHours()).padStart(2, '0');
+      const min = String(dateObj.getMinutes()).padStart(2, '0');
+      return `${yyyy}/${mm}/${dd} ${hh}:${min}版本`;
+    }
+
+    function createBlankRecordVersion(topic, name = null) {
+      const defaultCat1 = uid();
+      const templateCats = Array.isArray(topic.customCategories) && topic.customCategories.length > 0
+        ? topic.customCategories.map(c => ({ id: uid(), name: c.name, entries: [] }))
+        : [
+            { id: defaultCat1, name: '分類一', entries: [] },
+            { id: uid(), name: '分類二', entries: [] }
+          ];
+      return {
+        id: uid(),
+        name: name || formatVersionTimestamp(new Date()),
+        weeklyLog: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] },
+        singleLog: [],
+        customCategories: templateCats
+      };
+    }
+
+    function syncActiveRecordVersionToTopic(topic) {
+      if (!Array.isArray(topic.recordVersions) || topic.recordVersions.length === 0) return;
+      const activeVer = topic.recordVersions.find(v => v.id === topic.activeRecordVersionId) || topic.recordVersions[0];
+      if (!activeVer) return;
+      topic.activeRecordVersionId = activeVer.id;
+      activeVer.weeklyLog = topic.weeklyLog;
+      activeVer.singleLog = topic.singleLog;
+      activeVer.customCategories = topic.customCategories;
+    }
 
     // Web Audio API Context
     let audioCtx = null;
@@ -1340,43 +1597,43 @@
           },
           {
             id: comboId,
-            title: '今日套餐自由配',
-            emoji: '🌸',
+            title: '句子抽抽樂',
+            emoji: '💡',
             poolMode: 'combo',
             excludeDrawn: false,
             autoLog: true,
             drawCount: 1,
-            comboShowCategory: true,
-            comboJoiner: ' ＋ ',
+            comboShowCategory: false,
+            comboJoiner: '',
             recordMode: 'single',
             targetBucketId: 'single',
             items: [],
             poolCategories: [
               {
                 id: c1,
-                name: '主食',
+                name: '人物',
                 items: [
-                  { id: uid(), text: '明太子義大利麵', excluded: false },
-                  { id: uid(), text: '照燒雞腿丼', excluded: false },
-                  { id: uid(), text: '酪梨鮮蝦沙拉', excluded: false }
+                  { id: uid(), text: '小明', excluded: false },
+                  { id: uid(), text: '大文', excluded: false },
+                  { id: uid(), text: '一心', excluded: false }
                 ]
               },
               {
                 id: c2,
-                name: '飲品',
+                name: '地點',
                 items: [
-                  { id: uid(), text: '冰拿鐵', excluded: false },
-                  { id: uid(), text: '白桃烏龍茶', excluded: false },
-                  { id: uid(), text: '鮮榨柳橙汁', excluded: false }
+                  { id: uid(), text: '在學校', excluded: false },
+                  { id: uid(), text: '在家裡', excluded: false },
+                  { id: uid(), text: '在公園', excluded: false }
                 ]
               },
               {
                 id: c3,
-                name: '小點心',
+                name: '動作',
                 items: [
-                  { id: uid(), text: '焦糖布丁', excluded: false },
-                  { id: uid(), text: '巴斯克乳酪蛋糕', excluded: false },
-                  { id: uid(), text: '抹茶司康', excluded: false }
+                  { id: uid(), text: '玩遊戲', excluded: false },
+                  { id: uid(), text: '寫作業', excluded: false },
+                  { id: uid(), text: '睡午覺', excluded: false }
                 ]
               }
             ],
@@ -1384,8 +1641,8 @@
             weeklyLog: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] },
             singleLog: [],
             customCategories: [
-              { id: uid(), name: '第一組', entries: [] },
-              { id: uid(), name: '第二組', entries: [] }
+              { id: uid(), name: '口袋名單', entries: [] },
+              { id: uid(), name: '本週已吃', entries: [] }
             ]
           }
         ]
@@ -1394,10 +1651,11 @@
 
     function normalizeTopic(topic) {
       if (!topic.poolMode) topic.poolMode = 'basic';
+      if (typeof topic.excludeDrawn !== 'boolean') topic.excludeDrawn = true;
       if (typeof topic.autoLog !== 'boolean') topic.autoLog = true;
+      if (typeof topic.drawCount !== 'number' || topic.drawCount < 1) topic.drawCount = 1;
       if (typeof topic.comboShowCategory !== 'boolean') topic.comboShowCategory = true;
       if (typeof topic.comboJoiner !== 'string') topic.comboJoiner = ' ＋ ';
-      if (!topic.drawCount || topic.drawCount < 1) topic.drawCount = 1;
       if (!topic.recordMode) topic.recordMode = 'weekly';
       if (!Array.isArray(topic.items)) topic.items = [];
       if (!Array.isArray(topic.poolCategories) || topic.poolCategories.length === 0) {
@@ -1411,12 +1669,42 @@
       }
       if (!topic.weeklyLog) topic.weeklyLog = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
       if (!Array.isArray(topic.singleLog)) topic.singleLog = [];
-      if (!Array.isArray(topic.customCategories) || topic.customCategories.length === 0) {
+      if (!topic.customCategories || topic.customCategories.length === 0) {
         topic.customCategories = [
           { id: uid(), name: '分類一', entries: [] },
           { id: uid(), name: '分類二', entries: [] }
         ];
       }
+
+      // Migrate or initialize recordVersions
+      if (!Array.isArray(topic.recordVersions) || topic.recordVersions.length === 0) {
+        const initialVersionId = uid();
+        topic.recordVersions = [
+          {
+            id: initialVersionId,
+            name: formatVersionTimestamp(new Date()),
+            weeklyLog: topic.weeklyLog,
+            singleLog: topic.singleLog,
+            customCategories: topic.customCategories
+          }
+        ];
+        topic.activeRecordVersionId = initialVersionId;
+      } else {
+        const activeVer = topic.recordVersions.find(v => v.id === topic.activeRecordVersionId) || topic.recordVersions[0];
+        topic.activeRecordVersionId = activeVer.id;
+        if (!activeVer.weeklyLog) activeVer.weeklyLog = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+        if (!Array.isArray(activeVer.singleLog)) activeVer.singleLog = [];
+        if (!Array.isArray(activeVer.customCategories) || activeVer.customCategories.length === 0) {
+          activeVer.customCategories = [
+            { id: uid(), name: '分類一', entries: [] },
+            { id: uid(), name: '分類二', entries: [] }
+          ];
+        }
+        topic.weeklyLog = activeVer.weeklyLog;
+        topic.singleLog = activeVer.singleLog;
+        topic.customCategories = activeVer.customCategories;
+      }
+
       if (topic.recordMode === 'weekly') {
         if (!['0','1','2','3','4','5','6'].includes(String(topic.targetBucketId))) {
           topic.targetBucketId = String(getTodayDayIndex());
@@ -1439,7 +1727,7 @@
             appState = {
               colorTheme: parsed.colorTheme || 'peach',
               soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
-              poolItemSize: typeof parsed.poolItemSize === 'number' ? Math.min(4, Math.max(1, parsed.poolItemSize)) : 4,
+              poolItemSize: typeof parsed.poolItemSize === 'number' ? Math.min(4, Math.max(1, parsed.poolItemSize)) : 1,
               recordItemSize: typeof parsed.recordItemSize === 'number' ? Math.min(4, Math.max(1, parsed.recordItemSize)) : 1,
               activeTopicId: null,
               pinnedTopicId: parsed.pinnedTopicId || null,
@@ -1456,13 +1744,16 @@
         console.error('Failed to load state:', e);
       }
       appState = createDefaultState();
-      appState.poolItemSize = 4;
+      appState.poolItemSize = 1;
       appState.recordItemSize = 1;
       saveState();
     }
 
     function saveState() {
       try {
+        if (Array.isArray(appState.topics)) {
+          appState.topics.forEach(syncActiveRecordVersionToTopic);
+        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
         console.error('Failed to save state:', e);
@@ -1504,7 +1795,7 @@
 
     // ==================== CUSTOM DROPDOWN HELPERS ====================
     function closeAllDropdowns(exceptId = null) {
-      ['themePopover', 'topicMenuList', 'targetDestMenu', 'modalEmojiPopover', 'manualCategoryPrefixMenu', 'reassignResultDestMenu'].forEach(id => {
+      ['themePopover', 'topicMenuList', 'targetDestMenu', 'modalEmojiPopover', 'manualCategoryPrefixMenu', 'reassignResultDestMenu', 'numberRangePopover', 'recordVersionPopover'].forEach(id => {
         if (id !== exceptId) {
           const el = document.getElementById(id);
           if (el) el.classList.add('hidden');
@@ -1531,9 +1822,32 @@
       if (isHidden) {
         body.classList.remove('hidden');
         chevron.style.transform = 'rotate(0deg)';
+        const fullHeight = body.scrollHeight;
+        body.style.overflow = 'hidden';
+        body.animate(
+          [
+            { maxHeight: '0px', opacity: 0, transform: 'translateY(-6px)' },
+            { maxHeight: `${fullHeight + 40}px`, opacity: 1, transform: 'translateY(0)' }
+          ],
+          { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'none' }
+        ).onfinish = () => {
+          body.style.overflow = '';
+        };
       } else {
-        body.classList.add('hidden');
         chevron.style.transform = 'rotate(-90deg)';
+        const fullHeight = body.scrollHeight;
+        body.style.overflow = 'hidden';
+        const anim = body.animate(
+          [
+            { maxHeight: `${fullHeight + 40}px`, opacity: 1, transform: 'translateY(0)' },
+            { maxHeight: '0px', opacity: 0, transform: 'translateY(-6px)' }
+          ],
+          { duration: 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'none' }
+        );
+        anim.onfinish = () => {
+          body.classList.add('hidden');
+          body.style.overflow = '';
+        };
       }
     }
 
@@ -1563,20 +1877,17 @@
       const homeView = document.getElementById('homeView');
       const topicView = document.getElementById('topicView');
       const homeNavBtn = document.getElementById('homeNavBtn');
-      const homeFooterBackupBar = document.getElementById('homeFooterBackupBar');
 
       const topic = getActiveTopic();
       if (!topic) {
         homeView.classList.remove('hidden');
         topicView.classList.add('hidden');
         homeNavBtn.classList.add('hidden');
-        homeFooterBackupBar.classList.remove('hidden');
         renderHomeTopics();
       } else {
         homeView.classList.add('hidden');
         topicView.classList.remove('hidden');
         homeNavBtn.classList.remove('hidden');
-        homeFooterBackupBar.classList.add('hidden');
         renderTopicWorkspace(topic);
       }
     }
@@ -1592,8 +1903,8 @@
       return mode === 'combo' ? '分類組合' : '基本模式';
     }
 
-    function renderHomeTopics() {
-      renderHomePinnedRecords();
+    function renderHomeTopics(animateTransition = false) {
+      renderHomePinnedRecords(animateTransition);
 
       const grid = document.getElementById('topicsGrid');
       grid.innerHTML = '';
@@ -1604,19 +1915,19 @@
 
         const card = document.createElement('div');
         card.className = `bg-white rounded-3xl p-5 shadow-card border transition-all cursor-pointer flex flex-col justify-between group relative ${
-          isPinned ? 'border-primary ring-2 ring-primary/20' : 'border-borderSoft hover:border-primary hover:shadow-soft'
+          isPinned ? 'border-primary shadow-soft' : 'border-borderSoft hover:border-primary hover:shadow-soft'
         }`;
         card.onclick = () => switchTopic(topic.id);
 
         card.innerHTML = `
           <div>
             <!-- Row 1: Emoji + Title + Top-right Pin Button -->
-            <div class="flex items-start justify-between gap-2.5">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-12 h-12 rounded-2xl bg-blush border border-borderSoft/60 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blush border border-borderSoft/60 flex items-center justify-center text-xl sm:text-2xl shrink-0 group-hover:scale-105 transition-transform">
                   ${topic.emoji || '🎲'}
                 </div>
-                <h3 class="text-lg sm:text-xl font-black text-cocoa group-hover:text-primaryDark transition-colors line-clamp-2 leading-snug">
+                <h3 class="text-[clamp(0.95rem,4vw,1.25rem)] font-black text-cocoa group-hover:text-primaryDark transition-colors whitespace-nowrap truncate leading-snug">
                   ${escapeHtml(topic.title)}
                 </h3>
               </div>
@@ -1688,6 +1999,7 @@
     }
 
     function togglePinTopic(topicId) {
+      const wasPinned = Boolean(appState.pinnedTopicId);
       if (appState.pinnedTopicId === topicId) {
         appState.pinnedTopicId = null;
         expandedPinnedBuckets = {};
@@ -1698,8 +2010,10 @@
         const t = appState.topics.find(item => item.id === topicId);
         showToast(`已釘選「${t ? t.title : ''}」記錄`, '📌');
       }
+      const isPinnedNow = Boolean(appState.pinnedTopicId);
+      const shouldAnimatePinTransition = wasPinned !== isPinnedNow;
       saveState();
-      renderHomeTopics();
+      renderHomeTopics(shouldAnimatePinTransition);
     }
 
     function openPinnedTopic() {
@@ -1740,16 +2054,18 @@
       const hasMore = entries.length > limit;
       const visibleEntries = (hasMore && !isExpanded) ? entries.slice(0, limit) : entries;
 
-      const itemsHtml = `<div class="space-y-1.5 mt-2">${visibleEntries.map(e => renderPinnedReadOnlyEntry(topic, e)).join('')}</div>`;
+      const itemsHtml = `<div class="divide-y divide-borderSoft/50 mt-1">${visibleEntries.map(e => renderPinnedReadOnlyEntry(topic, e)).join('')}</div>`;
       if (!hasMore) return itemsHtml;
 
       const toggleBtnHtml = `
         <button type="button" onclick="togglePinnedBucketExpand('${bucketKey}')"
           aria-label="${isExpanded ? '收合' : '展開更多'}"
-          class="mt-1.5 w-full py-1 rounded-xl bg-white/80 hover:bg-white border border-borderSoft/70 text-cocoaLight hover:text-primaryDark flex items-center justify-center transition-colors">
-          <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
+          class="mt-1 w-full py-1 rounded-lg hover:bg-blush/50 text-cocoaLight hover:text-primaryDark flex items-center justify-center transition-colors">
+          <span class="inline-flex items-center justify-center w-6 h-4 rounded-full bg-cream border border-borderSoft/80">
+            <svg class="w-3 h-3 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
         </button>
       `;
       return itemsHtml + toggleBtnHtml;
@@ -1758,7 +2074,7 @@
     function renderPinnedReadOnlyEntry(topic, entry) {
       const hasCategoryTag = Boolean(entry.categoryLabel) ||
         (Array.isArray(entry.segments) && entry.segments.some(seg => Boolean(seg.categoryLabel)));
-      const hideBullet = topic.poolMode === 'combo' && topic.comboShowCategory && hasCategoryTag;
+      const hideBullet = hasCategoryTag;
 
       let contentHtml = '';
       if (Array.isArray(entry.segments) && entry.segments.length > 0) {
@@ -1780,49 +2096,138 @@
       }
 
       return `
-        <div class="flex items-center flex-wrap gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-borderSoft/60 text-xs">
+        <div class="flex items-center gap-1.5 py-1.5 text-xs">
           ${hideBullet ? '' : '<span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>'}
           ${contentHtml}
         </div>
       `;
     }
 
-    function renderHomePinnedRecords() {
-      const wrapper = document.getElementById('homePinnedRecordsWrapper');
+    function renderHomePinnedRecords(animateTransition = false) {
+      const bannerCard = document.getElementById('homeWelcomeBannerCard');
+      const headerRow = document.getElementById('homeBannerHeaderRow');
+      const headingBox = document.getElementById('homeBannerHeadingBox');
+      const headingEl = document.getElementById('homeBannerHeading');
+      const pinnedControls = document.getElementById('homePinnedHeadingControls');
+      const pinnedToggleBtn = document.getElementById('homePinnedToggleBtn');
+      const newTopicBtn = document.getElementById('homeNewTopicBtn');
+      const newTopicBtnInner = document.getElementById('homeNewTopicBtnInner');
+      const newTopicBtnText = document.getElementById('homeNewTopicBtnText');
+      const newTopicTooltip = document.getElementById('homeNewTopicTooltip');
+      const bodyEl = document.getElementById('homePinnedRecordsBody');
       const badgeEl = document.getElementById('homePinnedTopicBadge');
       const contentEl = document.getElementById('homePinnedRecordsContent');
-      if (!wrapper || !badgeEl || !contentEl) return;
+      if (!badgeEl || !contentEl) return;
+
+      const isWideScreen = window.innerWidth >= 640;
+      const prevBtnRect = (animateTransition && newTopicBtn) ? newTopicBtn.getBoundingClientRect() : null;
+
+      if (animateTransition) {
+        [bannerCard, headerRow, headingBox, headingEl, badgeEl, pinnedToggleBtn].forEach(el => {
+          if (!el) return;
+          el.classList.remove(
+            'animate-cute-switch',
+            'animate-cute-morph',
+            'animate-heading-scale-swap',
+            'animate-heading-to-small',
+            'animate-heading-to-large',
+            'animate-icon-pop',
+            'animate-icon-delay-1',
+            'animate-icon-delay-2'
+          );
+          void el.offsetWidth;
+        });
+      }
 
       const pinnedTopic = appState.topics.find(t => t.id === appState.pinnedTopicId);
       if (!pinnedTopic) {
-        wrapper.classList.add('hidden');
+        if (headerRow) {
+          headerRow.className = 'flex flex-col sm:flex-row items-center justify-between gap-4';
+        }
+        if (headingBox) {
+          headingBox.className = 'text-center sm:text-left';
+        }
+        if (headingEl) {
+          headingEl.className = 'text-2xl sm:text-3xl font-black text-cocoa' + ((animateTransition && isWideScreen) ? ' animate-heading-to-large' : '');
+          headingEl.textContent = '今天想抽選什麼呢？✨';
+        }
+        if (pinnedControls) {
+          pinnedControls.className = 'hidden items-center gap-0.5 sm:gap-1 min-w-0';
+        }
+        if (newTopicBtn) {
+          newTopicBtn.className = 'icon-tooltip-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-primary hover:bg-primaryDark text-white font-bold text-base shadow-soft active:scale-95 transition-all flex items-center justify-center gap-2 shrink-0';
+        }
+        if (newTopicBtnText) {
+          newTopicBtnText.className = '';
+        }
+        if (newTopicTooltip) {
+          newTopicTooltip.className = 'tooltip-text hidden';
+        }
+        if (bodyEl) bodyEl.classList.add('hidden');
+        triggerNewTopicJellyBounce(newTopicBtn, newTopicBtnInner, prevBtnRect, animateTransition, isWideScreen);
         return;
       }
 
+      if (headerRow) {
+        headerRow.className = 'flex flex-row items-center justify-between gap-1.5 sm:gap-3';
+      }
+      if (headingBox) {
+        headingBox.className = 'text-left min-w-0 flex-1';
+      }
+      if (headingEl) {
+        headingEl.className = 'hidden';
+      }
+      if (pinnedControls) {
+        pinnedControls.className = 'flex items-center gap-0.5 sm:gap-1 min-w-0 max-w-full';
+      }
+      if (pinnedToggleBtn && animateTransition && isWideScreen) {
+        pinnedToggleBtn.classList.add('animate-icon-pop', 'animate-icon-delay-1');
+      }
+      if (newTopicBtn) {
+        newTopicBtn.className = 'icon-tooltip-btn w-10 h-10 sm:w-auto p-0 sm:px-6 sm:py-3.5 rounded-2xl bg-primary hover:bg-primaryDark text-white font-bold text-base shadow-soft active:scale-95 transition-all flex items-center justify-center gap-2 shrink-0';
+      }
+      if (newTopicBtnText) {
+        newTopicBtnText.className = 'hidden sm:inline';
+      }
+      if (newTopicTooltip) {
+        newTopicTooltip.className = 'tooltip-text sm:hidden';
+      }
+
       normalizeTopic(pinnedTopic);
-      wrapper.classList.remove('hidden');
-      badgeEl.innerHTML = `<span>${pinnedTopic.emoji || '🎲'}</span><span class="truncate">${escapeHtml(pinnedTopic.title)}</span>`;
+      const titleAnimClass = (animateTransition && isWideScreen) ? ' animate-heading-to-small' : '';
+      const arrowAnimClass = (animateTransition && isWideScreen) ? ' animate-icon-pop animate-icon-delay-2' : '';
+      badgeEl.innerHTML = `
+        <span class="inline-flex items-center gap-2 min-w-0${titleAnimClass}">
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blush flex items-center justify-center text-lg sm:text-xl shrink-0">${pinnedTopic.emoji || '🎲'}</span>
+          <span class="truncate">${escapeHtml(pinnedTopic.title)}</span>
+        </span>
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-primaryDark shrink-0 group-hover/badge:translate-x-0.5 transition-transform${arrowAnimClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      `;
+
+      triggerNewTopicJellyBounce(newTopicBtn, newTopicBtnInner, prevBtnRect, animateTransition, isWideScreen);
 
       if (pinnedTopic.recordMode === 'weekly') {
         const todayIdx = getTodayDayIndex();
         contentEl.innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2.5 items-start">
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-4 gap-y-4 items-start">
             ${DAYS_OF_WEEK.map((dayName, idx) => {
               const isToday = idx === todayIdx;
               const entries = pinnedTopic.weeklyLog[idx] || [];
               const hasEntries = entries.length > 0;
-              const entriesHtml = renderPinnedBucketEntriesList(pinnedTopic, `${pinnedTopic.id}_w_${idx}`, entries, DAYS_OF_WEEK.length);
-              const cardStyle = isToday
-                ? 'bg-blush/50 border-primary'
-                : (hasEntries ? 'bg-cream border-borderSoft/70' : 'bg-stone-100/65 border-stone-200/70 opacity-65');
-              const titleStyle = isToday ? 'text-primaryDark' : (hasEntries ? 'text-cocoa' : 'text-stone-400');
+              const bucketKey = `${pinnedTopic.id}_w_${idx}`;
+              const groupOpacityClass = (isToday || hasEntries) ? '' : 'opacity-60';
+              const titleClass = isToday ? 'text-primaryDark' : (hasEntries ? 'text-cocoa' : 'text-stone-400');
+
               return `
-                <div class="rounded-2xl p-2.5 border transition-colors ${cardStyle}">
-                  <div class="flex items-center gap-1 ${hasEntries ? 'pb-1.5 border-b ' + (isToday ? 'border-borderSoft' : 'border-stone-200/60') : ''}">
-                    <span class="text-xs font-black ${titleStyle}">${dayName}</span>
-                    ${isToday ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-primary text-white">今天</span>' : ''}
+                <div class="py-1 ${groupOpacityClass}">
+                  <div class="flex items-center justify-between gap-1 pb-1.5 border-b ${isToday ? 'border-primary' : 'border-borderSoft/80'}">
+                    <span class="text-xs font-black ${titleClass} truncate">${dayName}</span>
+                    ${isToday ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-primary text-white shrink-0">今天</span>' : ''}
                   </div>
-                  ${entriesHtml}
+                  ${hasEntries ? renderPinnedBucketEntriesList(pinnedTopic, bucketKey, entries, DAYS_OF_WEEK.length) : ''}
                 </div>
               `;
             }).join('')}
@@ -1830,27 +2235,90 @@
         `;
       } else if (pinnedTopic.recordMode === 'single') {
         const entries = pinnedTopic.singleLog || [];
+        const bucketKey = `${pinnedTopic.id}_single`;
         contentEl.innerHTML = entries.length === 0
-          ? `<div class="bg-stone-100/65 rounded-2xl p-4 border border-stone-200/70 text-xs text-stone-400 text-center select-none opacity-75">尚無紀錄</div>`
-          : `<div class="bg-cream rounded-2xl p-3.5 border border-borderSoft"><div class="text-xs font-black text-cocoa pb-1.5 border-b border-borderSoft/60">📝 主清單列表</div>${renderPinnedBucketEntriesList(pinnedTopic, `${pinnedTopic.id}_single`, entries, 1)}</div>`;
+          ? `<div class="text-xs text-stone-400 text-center py-3">目前尚無紀錄</div>`
+          : `<div class="py-1">${renderPinnedBucketEntriesList(pinnedTopic, bucketKey, entries, 1)}</div>`;
       } else if (pinnedTopic.recordMode === 'custom') {
         const cats = pinnedTopic.customCategories || [];
+        const mdGridColsClass = cats.length < 4 ? 'md:grid-cols-3' : 'md:grid-cols-4';
         contentEl.innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
+          <div class="grid grid-cols-2 ${mdGridColsClass} gap-x-4 gap-y-4 items-start">
             ${cats.map(cat => {
               const hasEntries = cat.entries && cat.entries.length > 0;
-              const entriesHtml = renderPinnedBucketEntriesList(pinnedTopic, `${pinnedTopic.id}_c_${cat.id}`, cat.entries, cats.length);
-              const cardStyle = hasEntries ? 'bg-cream border-borderSoft' : 'bg-stone-100/65 border-stone-200/70 opacity-65';
-              const titleStyle = hasEntries ? 'text-cocoa' : 'text-stone-400';
+              const bucketKey = `${pinnedTopic.id}_c_${cat.id}`;
+              const groupOpacityClass = hasEntries ? '' : 'opacity-60';
+              const titleClass = hasEntries ? 'text-cocoa' : 'text-stone-400';
+
               return `
-                <div class="rounded-2xl p-3 border transition-colors ${cardStyle}">
-                  <div class="text-xs font-black ${titleStyle} truncate ${hasEntries ? 'pb-1.5 border-b border-borderSoft/60' : ''}">${escapeHtml(cat.name)}</div>
-                  ${entriesHtml}
+                <div class="py-1 ${groupOpacityClass}">
+                  <div class="pb-1.5 border-b border-borderSoft/80">
+                    <span class="text-xs font-black ${titleClass} truncate block">${escapeHtml(cat.name)}</span>
+                  </div>
+                  ${hasEntries ? renderPinnedBucketEntriesList(pinnedTopic, bucketKey, cat.entries, cats.length) : ''}
                 </div>
               `;
             }).join('')}
           </div>
         `;
+      }
+    }
+
+    function triggerNewTopicJellyBounce(btnEl, innerEl, prevRect, shouldAnimate, isWideScreen) {
+      if (!btnEl || !prevRect || !shouldAnimate) return;
+      const nextRect = btnEl.getBoundingClientRect();
+      if (prevRect.width === 0 || nextRect.width === 0) return;
+
+      const dx = (prevRect.left + prevRect.width / 2) - (nextRect.left + nextRect.width / 2);
+      const dy = (prevRect.top + prevRect.height / 2) - (nextRect.top + nextRect.height / 2);
+      const sx = prevRect.width / nextRect.width;
+      const sy = prevRect.height / nextRect.height;
+
+      if (isWideScreen) {
+        // Gentle 3-bounce jelly spring on the button container (90% intensity & slightly slower), counter-scaled on inner text so text stays crisp & unstretched
+        btnEl.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+            { transform: 'translate(0px, 0px) scale(1.0495, 0.9505)', offset: 0.46 },
+            { transform: 'translate(0px, 0px) scale(0.9775, 1.0225)', offset: 0.76 },
+            { transform: 'translate(0px, 0px) scale(1, 1)' }
+          ],
+          {
+            duration: 580,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'none'
+          }
+        );
+
+        if (innerEl) {
+          innerEl.animate(
+            [
+              { transform: `scale(${1 / sx}, ${1 / sy})` },
+              { transform: `scale(${1 / 1.0495}, ${1 / 0.9505})`, offset: 0.46 },
+              { transform: `scale(${1 / 0.9775}, ${1 / 1.0225})`, offset: 0.76 },
+              { transform: 'scale(1, 1)' }
+            ],
+            {
+              duration: 580,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              fill: 'none'
+            }
+          );
+        }
+      } else {
+        // Narrow screen: keep existing button-only smooth transition
+        btnEl.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+            { transform: 'translate(0px, 0px) scale(1.04, 0.96)', offset: 0.62 },
+            { transform: 'translate(0px, 0px) scale(1, 1)' }
+          ],
+          {
+            duration: 340,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'none'
+          }
+        );
       }
     }
 
@@ -1876,6 +2344,12 @@
         id: uid(),
         entries: []
       }));
+      const freshVer = createBlankRecordVersion(copy);
+      copy.recordVersions = [freshVer];
+      copy.activeRecordVersionId = freshVer.id;
+      copy.weeklyLog = freshVer.weeklyLog;
+      copy.singleLog = freshVer.singleLog;
+      copy.customCategories = freshVer.customCategories;
       if (copy.recordMode === 'custom') {
         copy.targetBucketId = copy.customCategories[0].id;
       }
@@ -2069,6 +2543,7 @@
       const labelExclude = document.getElementById('labelExclude');
       const labelKeep = document.getElementById('labelKeep');
       const desc = document.getElementById('modeDescription');
+      const shiftX = window.innerWidth < 640 ? 66 : 84;
 
       if (isExclude) {
         knob.style.transform = 'translateX(0px)';
@@ -2076,7 +2551,7 @@
         labelKeep.classList.replace('text-white', 'text-cocoaLight');
         desc.textContent = '抽過的項目會暫時移出，避免重複抽到。';
       } else {
-        knob.style.transform = 'translateX(84px)';
+        knob.style.transform = `translateX(${shiftX}px)`;
         labelKeep.classList.replace('text-cocoaLight', 'text-white');
         labelExclude.classList.replace('text-white', 'text-cocoaLight');
         desc.textContent = '抽過的項目會保留在池中，每次都能重複抽中。';
@@ -2098,6 +2573,7 @@
       const labelOn = document.getElementById('labelAutoOn');
       const labelOff = document.getElementById('labelAutoOff');
       const desc = document.getElementById('autoLogDesc');
+      const shiftX = window.innerWidth < 640 ? 66 : 84;
 
       if (isAutoLog) {
         knob.style.transform = 'translateX(0px)';
@@ -2105,7 +2581,7 @@
         labelOff.classList.replace('text-white', 'text-cocoaLight');
         desc.textContent = '抽出結果後自動加入下方紀錄區。';
       } else {
-        knob.style.transform = 'translateX(84px)';
+        knob.style.transform = `translateX(${shiftX}px)`;
         labelOff.classList.replace('text-cocoaLight', 'text-white');
         labelOn.classList.replace('text-white', 'text-cocoaLight');
         desc.textContent = '僅顯示抽選結果，不會自動寫入下方紀錄區。';
@@ -2126,12 +2602,13 @@
       const labelOn = document.getElementById('labelComboCatOn');
       const labelOff = document.getElementById('labelComboCatOff');
       if (!knob || !labelOn || !labelOff) return;
+      const shiftX = window.innerWidth < 640 ? 66 : 84;
       if (isShow) {
         knob.style.transform = 'translateX(0px)';
         labelOn.classList.replace('text-cocoaLight', 'text-white');
         labelOff.classList.replace('text-white', 'text-cocoaLight');
       } else {
-        knob.style.transform = 'translateX(84px)';
+        knob.style.transform = `translateX(${shiftX}px)`;
         labelOff.classList.replace('text-cocoaLight', 'text-white');
         labelOn.classList.replace('text-white', 'text-cocoaLight');
       }
@@ -2163,10 +2640,10 @@
       const arrowRight = compact ? 'right-1.5' : 'right-2';
       const bandHeight = compact ? 'h-11' : 'h-14';
       return `
-        <div class="absolute ${arrowLeft} top-1/2 -translate-y-1/2 z-10 text-primaryDark pointer-events-none">
+        <div class="absolute ${arrowLeft} top-1/2 -translate-y-1/2 z-[1] text-primaryDark pointer-events-none">
           <svg class="${iconSize}" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.4c-1.1-.7-2.5.1-2.5 1.4v10.4c0 1.3 1.4 2.1 2.5 1.4l8.8-5.2c1.1-.6 1.1-2.2 0-2.8L8.5 5.4z"/></svg>
         </div>
-        <div class="absolute ${arrowRight} top-1/2 -translate-y-1/2 z-10 text-primaryDark pointer-events-none">
+        <div class="absolute ${arrowRight} top-1/2 -translate-y-1/2 z-[1] text-primaryDark pointer-events-none">
           <svg class="${iconSize}" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5.4c1.1-.7 2.5.1 2.5 1.4v10.4c0 1.3-1.4 2.1-2.5 1.4l-8.8-5.2c-1.1-.6-1.1-2.2 0-2.8l8.8-5.2z"/></svg>
         </div>
         <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 ${bandHeight} border-y-2 border-borderSoft/70 pointer-events-none bg-blush/20"></div>
@@ -2835,6 +3312,108 @@
       showToast(`已新增「${text}」`, '✨');
     }
 
+    function toggleNumberRangePopover(e) {
+      e.stopPropagation();
+      const topic = getActiveTopic();
+      if (!topic || isSpinning) return;
+      closeAllDropdowns('numberRangePopover');
+      const pop = document.getElementById('numberRangePopover');
+      if (!pop) return;
+
+      const isHidden = pop.classList.contains('hidden');
+      if (isHidden) {
+        const list = getCurrentWorkingPoolList(topic);
+        const existingRangeItems = list.filter(i => i.isNumberRangeItem);
+        const startInp = document.getElementById('rangeStartInput');
+        const endInp = document.getElementById('rangeEndInput');
+        if (existingRangeItems.length > 0) {
+          startInp.value = existingRangeItems[0].text;
+          endInp.value = existingRangeItems[existingRangeItems.length - 1].text;
+        } else {
+          startInp.value = '';
+          endInp.value = '';
+        }
+        pop.classList.remove('hidden');
+        setTimeout(() => { startInp.focus(); startInp.select(); }, 30);
+      } else {
+        pop.classList.add('hidden');
+      }
+    }
+
+    function applyNumberRangeItems() {
+      const topic = getActiveTopic();
+      if (!topic || isSpinning) return;
+
+      const startRaw = document.getElementById('rangeStartInput').value.trim();
+      const endRaw = document.getElementById('rangeEndInput').value.trim();
+      const startNum = parseInt(startRaw, 10);
+      const endNum = parseInt(endRaw, 10);
+
+      if (isNaN(startNum) || isNaN(endNum)) {
+        showToast('請輸入有效的首尾數字！', '⚠️');
+        return;
+      }
+
+      const count = Math.abs(endNum - startNum) + 1;
+      if (count > 2000) {
+        showToast('單次數字範圍最多支援 2000 個喔！', '⚠️');
+        return;
+      }
+
+      const step = startNum <= endNum ? 1 : -1;
+      const generatedItems = [];
+      for (let n = startNum; step > 0 ? n <= endNum : n >= endNum; n += step) {
+        generatedItems.push({
+          id: uid(),
+          text: String(n),
+          excluded: false,
+          isNumberRangeItem: true
+        });
+      }
+
+      const commitNumberRange = (mode) => {
+        const list = getCurrentWorkingPoolList(topic);
+        let finalList = [];
+        if (mode === 'overwrite') {
+          finalList = generatedItems;
+        } else {
+          finalList = [...list, ...generatedItems];
+        }
+
+        if (topic.poolMode === 'combo') {
+          const cat = topic.poolCategories.find(c => c.id === topic.activePoolCategoryId) || topic.poolCategories[0];
+          if (cat) cat.items = finalList;
+        } else {
+          topic.items = finalList;
+        }
+
+        lastDrawRecord = null;
+        saveState();
+        renderTopicWorkspace(topic);
+        showToast(
+          mode === 'overwrite'
+            ? `已覆蓋為 ${startNum} 至 ${endNum}（共 ${generatedItems.length} 個數字）`
+            : `已加入到原有項目後面（${startNum} 至 ${endNum}）`,
+          '🔢'
+        );
+      };
+
+      const existingList = getCurrentWorkingPoolList(topic);
+      closeAllDropdowns();
+
+      if (existingList.length === 0) {
+        commitNumberRange('overwrite');
+        return;
+      }
+
+      openChoiceConfirmModal(
+        '新增數字範圍',
+        `即將加入數字（${startNum} 至 ${endNum}），是否保留現有項目？`,
+        () => commitNumberRange('append'),
+        () => commitNumberRange('overwrite')
+      );
+    }
+
     function saveBulkItems() {
       const topic = getActiveTopic();
       if (!topic || isSpinning) return;
@@ -2940,7 +3519,7 @@
     }
 
     function updatePoolItemSize(val) {
-      const size = Math.min(4, Math.max(1, parseInt(val, 10) || 4));
+      const size = Math.min(4, Math.max(1, parseInt(val, 10) || 1));
       appState.poolItemSize = size;
       saveState();
       const topic = getActiveTopic();
@@ -2948,14 +3527,14 @@
     }
 
     function getPoolSizeClasses() {
-      const size = appState.poolItemSize || 4;
+      const size = appState.poolItemSize || 1;
       const map = {
         1: { row: 'px-2.5 py-1 rounded-xl text-xs', listGap: 'space-y-1' },
         2: { row: 'px-3 py-1.5 rounded-xl text-xs', listGap: 'space-y-1.5' },
         3: { row: 'px-3 py-2 rounded-2xl text-sm', listGap: 'space-y-1.5' },
         4: { row: 'px-3.5 py-2.5 rounded-2xl text-sm', listGap: 'space-y-2' }
       };
-      return map[size] || map[4];
+      return map[size] || map[1];
     }
 
     function updateRecordItemSize(val) {
@@ -2975,7 +3554,7 @@
       const undoBtn = document.getElementById('undoDeletePoolItemBtn');
       const poolSlider = document.getElementById('poolItemSizeSlider');
 
-      if (poolSlider) poolSlider.value = appState.poolItemSize || 4;
+      if (poolSlider) poolSlider.value = appState.poolItemSize || 1;
 
       // Update Undo Delete Button State
       const topicDeletedCount = deletedPoolHistory.filter(h => h.topicId === topic.id).length;
@@ -2998,7 +3577,9 @@
                 <input id="editPoolCatInput_${cat.id}" type="text" value="${escapeHtml(cat.name)}"
                   onkeydown="if(event.key === 'Enter') saveEditPoolCategoryTab('${cat.id}'); if(event.key === 'Escape') cancelEditPoolCategoryTab();"
                   class="w-20 bg-cream rounded-lg px-2 py-0.5 text-xs font-bold text-cocoa focus:outline-none" />
-                <button type="button" onclick="saveEditPoolCategoryTab('${cat.id}')" class="px-1.5 py-0.5 rounded-md bg-emerald-500 text-white text-xs font-bold">✓</button>
+                <button type="button" onclick="saveEditPoolCategoryTab('${cat.id}')" class="p-1 rounded-md bg-emerald-500 text-white flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
                 <button type="button" onclick="cancelEditPoolCategoryTab()" class="px-1 py-0.5 rounded-md bg-stone-100 text-cocoaLight text-xs font-bold">✕</button>
               </div>
             `;
@@ -3112,7 +3693,9 @@
                 <input id="editPoolItemInput_${item.id}" type="text" value="${escapeHtml(item.text)}"
                   onkeydown="if(event.key === 'Enter') saveEditPoolItem('${item.id}'); if(event.key === 'Escape') cancelEditPoolItem();"
                   class="flex-1 min-w-0 bg-cream rounded-lg px-2 py-0.5 text-sm font-bold text-cocoa focus:outline-none" />
-                <button type="button" onclick="saveEditPoolItem('${item.id}')" class="px-2 py-0.5 rounded-lg bg-emerald-500 text-white text-xs font-bold shrink-0">✓</button>
+                <button type="button" onclick="saveEditPoolItem('${item.id}')" class="p-1 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
                 <button type="button" onclick="cancelEditPoolItem()" class="px-1.5 py-0.5 rounded-lg bg-stone-100 text-cocoaLight text-xs font-bold shrink-0">✕</button>
               </div>
             `;
@@ -3120,7 +3703,17 @@
 
           return `
             <div class="flex items-center justify-between gap-2 ${psz.row} bg-cream hover:bg-blush/40 border border-borderSoft/70 transition-colors group">
-              <span class="font-bold text-cocoa truncate">${escapeHtml(item.text)}</span>
+              <div class="flex items-center gap-1 min-w-0">
+                <button type="button" onclick="excludeSingleItem('${item.id}')" title="暫時排除項目"
+                  class="hidden group-hover:inline-flex p-1 rounded-lg text-stone-400 hover:text-amber-600 hover:bg-white transition-colors shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                </button>
+                <span class="font-bold text-cocoa truncate">${escapeHtml(item.text)}</span>
+              </div>
               <div class="flex items-center gap-0.5 shrink-0">
                 <button type="button" onclick="startEditPoolItem('${item.id}')" title="編輯項目"
                   class="p-1 rounded-lg text-stone-300 hover:text-primaryDark hover:bg-white transition-colors">
@@ -3143,8 +3736,12 @@
         excludedListEl.innerHTML = excludedItems.map(item => `
           <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-stone-100/80 border border-stone-200/70 text-xs">
             <span class="font-medium text-stone-400 line-through truncate">${escapeHtml(item.text)}</span>
-            <button type="button" onclick="restoreSingleItem('${item.id}')" class="text-amber-700 hover:text-amber-900 font-bold shrink-0">
-              放回
+            <button type="button" onclick="restoreSingleItem('${item.id}')" title="放回抽選池"
+              class="p-1 rounded-md text-amber-700 hover:text-amber-900 hover:bg-amber-100/70 transition-colors shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 14 4 9 9 4"/>
+                <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+              </svg>
             </button>
           </div>
         `).join('');
@@ -3288,6 +3885,17 @@
       renderTopicWorkspace(topic);
     }
 
+    function excludeSingleItem(itemId) {
+      const topic = getActiveTopic();
+      if (!topic || isSpinning) return;
+      const list = getCurrentWorkingPoolList(topic);
+      const item = list.find(i => i.id === itemId);
+      if (item) item.excluded = true;
+      saveState();
+      renderTopicWorkspace(topic);
+      showToast(`已暫時排除「${item ? item.text : ''}」`, '💤');
+    }
+
     function restoreAllExcluded() {
       const topic = getActiveTopic();
       if (!topic || isSpinning) return;
@@ -3384,7 +3992,9 @@
               <input id="editRecText_${entry.id}" type="text" value="${escapeHtml(editDisplayVal)}"
                 onkeydown="if(event.key === 'Enter') saveEditRecordEntry('${bucketId}', '${entry.id}'); if(event.key === 'Escape') cancelEditRecordEntry();"
                 class="flex-1 min-w-0 bg-cream rounded-lg px-2 py-1 text-xs font-bold text-cocoa focus:outline-none" />
-              <button type="button" onclick="saveEditRecordEntry('${bucketId}', '${entry.id}')" class="px-2 py-1 rounded-lg bg-emerald-500 text-white text-xs font-bold shrink-0">✓</button>
+              <button type="button" onclick="saveEditRecordEntry('${bucketId}', '${entry.id}')" class="p-1 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
               <button type="button" onclick="cancelEditRecordEntry()" class="px-1.5 py-1 rounded-lg bg-stone-100 text-cocoaLight text-xs font-bold shrink-0">✕</button>
             </div>
           </div>
@@ -3393,7 +4003,7 @@
 
       const hasCategoryTag = Boolean(entry.categoryLabel) ||
         (Array.isArray(entry.segments) && entry.segments.some(seg => Boolean(seg.categoryLabel)));
-      const hideBullet = topic.poolMode === 'combo' && topic.comboShowCategory && hasCategoryTag;
+      const hideBullet = hasCategoryTag;
 
       return `
         <div class="flex items-center justify-between gap-1.5 ${rsz.row} bg-white ${extraBorderClass} shadow-2xs">
@@ -3574,7 +4184,7 @@
     function renderWeeklyRecords(topic, container) {
       const todayIdx = getTodayDayIndex();
       container.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 items-start">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 items-start">
           ${DAYS_OF_WEEK.map((dayName, idx) => {
             const isToday = idx === todayIdx;
             const entries = topic.weeklyLog[idx] || [];
@@ -3686,8 +4296,9 @@
 
     function renderCustomCategoriesRecords(topic, container) {
       const cats = topic.customCategories || [];
+      const mdGridColsClass = cats.length < 4 ? 'md:grid-cols-3' : 'md:grid-cols-4';
       container.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+        <div class="grid grid-cols-1 sm:grid-cols-2 ${mdGridColsClass} gap-3.5 items-start">
           ${cats.map(cat => {
             const hasEntries = cat.entries && cat.entries.length > 0;
             const emptyHtml = `<div class="text-[11px] text-stone-300 text-center py-1.5 select-none">尚無紀錄</div>`;
@@ -4071,6 +4682,227 @@
     }
 
     // ==================== EXPORT RECORDS AS SIMPLE LIST ====================
+    function positionRecordVersionPopover() {
+      const pop = document.getElementById('recordVersionPopover');
+      const trigger = document.getElementById('recordVersionTriggerBtn');
+      if (!pop || !trigger || pop.classList.contains('hidden')) return;
+
+      const margin = 12;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const btnRect = trigger.getBoundingClientRect();
+
+      const popWidth = Math.min(320, vw - margin * 2);
+      pop.style.width = `${popWidth}px`;
+
+      // Default right-aligned to the trigger button, then clamp strictly within viewport edges
+      let left = btnRect.right - popWidth;
+      if (left < margin) {
+        left = margin;
+      }
+      if (left + popWidth > vw - margin) {
+        left = vw - margin - popWidth;
+      }
+
+      // Position below trigger by default, or flip above if touching bottom edge
+      const popHeight = pop.offsetHeight || 220;
+      let top = btnRect.bottom + 8;
+      if (top + popHeight > vh - margin) {
+        const aboveTop = btnRect.top - popHeight - 8;
+        top = aboveTop >= margin ? aboveTop : Math.max(margin, vh - margin - popHeight);
+      }
+
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(top)}px`;
+      pop.style.right = 'auto';
+    }
+
+    function toggleRecordVersionPopover(e) {
+      e.stopPropagation();
+      const topic = getActiveTopic();
+      if (!topic || isSpinning) return;
+      closeAllDropdowns('recordVersionPopover');
+      const pop = document.getElementById('recordVersionPopover');
+      if (!pop) return;
+
+      const isHidden = pop.classList.contains('hidden');
+      if (isHidden) {
+        editingVersionId = null;
+        renderRecordVersionsList(topic);
+        pop.classList.remove('hidden');
+        positionRecordVersionPopover();
+      } else {
+        pop.classList.add('hidden');
+      }
+    }
+
+    function renderRecordVersionsList(topic) {
+      const listEl = document.getElementById('recordVersionsList');
+      if (!listEl) return;
+      const versions = topic.recordVersions || [];
+
+      listEl.innerHTML = versions.map(ver => {
+        const isCurrent = ver.id === topic.activeRecordVersionId;
+        const isEditing = editingVersionId === ver.id;
+
+        if (isEditing) {
+          return `
+            <div class="flex items-center gap-1.5 p-2 rounded-xl bg-cream border-2 border-primary">
+              <input id="editVersionNameInput_${ver.id}" type="text" value="${escapeHtml(ver.name)}"
+                onkeydown="if(event.key === 'Enter') saveEditRecordVersionName('${ver.id}'); if(event.key === 'Escape') cancelEditRecordVersionName();"
+                class="flex-1 min-w-0 bg-white border border-borderSoft rounded-lg px-2 py-1 text-xs font-bold text-cocoa focus:outline-none" />
+              <button type="button" onclick="saveEditRecordVersionName('${ver.id}')" class="p-1 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" onclick="cancelEditRecordVersionName()" class="px-1.5 py-1 rounded-lg bg-stone-100 text-cocoaLight text-xs font-bold shrink-0">✕</button>
+            </div>
+          `;
+        }
+
+        return `
+          <div onclick="switchRecordVersion('${ver.id}')"
+            class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl cursor-pointer transition-colors ${
+              isCurrent
+                ? 'bg-blush text-primaryDark border border-borderSoft'
+                : 'bg-cream/80 hover:bg-blush/40 text-cocoa border border-transparent'
+            }">
+            <div class="flex items-center gap-1.5 min-w-0">
+              ${isCurrent ? '<span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>' : '<span class="w-2 h-2 rounded-full bg-stone-300 shrink-0"></span>'}
+              <span class="text-xs font-bold truncate">${escapeHtml(ver.name)}</span>
+            </div>
+            <div class="flex items-center gap-0.5 shrink-0" onclick="event.stopPropagation()">
+              <button type="button" onclick="startEditRecordVersionName('${ver.id}')" title="修改版本名稱"
+                class="p-1 rounded-lg text-stone-400 hover:text-primaryDark hover:bg-white transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+                </svg>
+              </button>
+              ${versions.length > 1 ? `
+                <button type="button" onclick="deleteRecordVersion('${ver.id}')" title="刪除此版本"
+                  class="p-1 rounded-lg text-stone-400 hover:text-rose-500 hover:bg-white font-bold text-xs transition-colors">
+                  ✕
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function createNewRecordVersion() {
+      const topic = getActiveTopic();
+      if (!topic || isSpinning) return;
+      syncActiveRecordVersionToTopic(topic);
+
+      const newVer = createBlankRecordVersion(topic);
+      topic.recordVersions.unshift(newVer);
+      topic.activeRecordVersionId = newVer.id;
+      topic.weeklyLog = newVer.weeklyLog;
+      topic.singleLog = newVer.singleLog;
+      topic.customCategories = newVer.customCategories;
+
+      if (topic.recordMode === 'custom' && topic.customCategories.length > 0) {
+        topic.targetBucketId = topic.customCategories[0].id;
+      }
+
+      lastDrawRecord = null;
+      editingRecordKey = null;
+      saveState();
+      closeAllDropdowns();
+      renderTopicWorkspace(topic);
+      showToast(`已建立空白新版本「${newVer.name}」`, '📚');
+    }
+
+    function switchRecordVersion(versionId) {
+      const topic = getActiveTopic();
+      if (!topic || isSpinning || topic.activeRecordVersionId === versionId) {
+        closeAllDropdowns();
+        return;
+      }
+      syncActiveRecordVersionToTopic(topic);
+
+      const targetVer = topic.recordVersions.find(v => v.id === versionId);
+      if (!targetVer) return;
+
+      topic.activeRecordVersionId = targetVer.id;
+      topic.weeklyLog = targetVer.weeklyLog;
+      topic.singleLog = targetVer.singleLog;
+      topic.customCategories = targetVer.customCategories;
+
+      if (topic.recordMode === 'custom') {
+        const exists = topic.customCategories.some(c => c.id === topic.targetBucketId);
+        if (!exists && topic.customCategories.length > 0) {
+          topic.targetBucketId = topic.customCategories[0].id;
+        }
+      }
+
+      lastDrawRecord = null;
+      editingRecordKey = null;
+      saveState();
+      closeAllDropdowns();
+      renderTopicWorkspace(topic);
+      showToast(`已切換至版本「${targetVer.name}」`, '📚');
+    }
+
+    function startEditRecordVersionName(versionId) {
+      editingVersionId = versionId;
+      const topic = getActiveTopic();
+      if (topic) {
+        renderRecordVersionsList(topic);
+        setTimeout(() => {
+          const inp = document.getElementById(`editVersionNameInput_${versionId}`);
+          if (inp) { inp.focus(); inp.select(); }
+        }, 30);
+      }
+    }
+
+    function cancelEditRecordVersionName() {
+      editingVersionId = null;
+      const topic = getActiveTopic();
+      if (topic) renderRecordVersionsList(topic);
+    }
+
+    function saveEditRecordVersionName(versionId) {
+      const topic = getActiveTopic();
+      if (!topic) return;
+      const inp = document.getElementById(`editVersionNameInput_${versionId}`);
+      const newName = inp ? inp.value.trim() : '';
+      editingVersionId = null;
+      if (newName) {
+        const ver = topic.recordVersions.find(v => v.id === versionId);
+        if (ver) ver.name = newName;
+        saveState();
+        showToast('版本名稱已更新！', '✏️');
+      }
+      renderRecordVersionsList(topic);
+    }
+
+    function deleteRecordVersion(versionId) {
+      const topic = getActiveTopic();
+      if (!topic || topic.recordVersions.length <= 1) return;
+      const target = topic.recordVersions.find(v => v.id === versionId);
+      closeAllDropdowns();
+
+      openConfirmModal(
+        `刪除版本「${target ? target.name : ''}」？`,
+        '刪除此版本後，該版本內的抽選記錄也會一併移除喔！',
+        () => {
+          topic.recordVersions = topic.recordVersions.filter(v => v.id !== versionId);
+          if (topic.activeRecordVersionId === versionId) {
+            const nextVer = topic.recordVersions[0];
+            topic.activeRecordVersionId = nextVer.id;
+            topic.weeklyLog = nextVer.weeklyLog;
+            topic.singleLog = nextVer.singleLog;
+            topic.customCategories = nextVer.customCategories;
+          }
+          lastDrawRecord = null;
+          saveState();
+          renderTopicWorkspace(topic);
+          showToast('已刪除版本', '🗑️');
+        }
+      );
+    }
+
     function formatEntryForPlainText(entry) {
       if (Array.isArray(entry.segments) && entry.segments.length > 0) {
         const joiner = typeof entry.joiner === 'string' ? entry.joiner : '';
@@ -4186,6 +5018,15 @@
       document.body.removeChild(tempTa);
     }
 
+    function openExportRecordsModal() {
+      const topic = getActiveTopic();
+      if (!topic) return;
+      document.getElementById('exportRecordsTextarea').value = generateSimpleListText(topic);
+      const modal = document.getElementById('exportRecordsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
     function closeExportRecordsModal() {
       const modal = document.getElementById('exportRecordsModal');
       modal.classList.add('hidden');
@@ -4218,11 +5059,57 @@
       showToast('已下載文字清單檔！', '📥');
     }
 
-    // ==================== TOPIC CREATE / EDIT / DELETE MODALS ====================
-    function toggleModalEmojiPopover(e) {
-      e.stopPropagation();
-      const pop = document.getElementById('modalEmojiPopover');
-      pop.classList.toggle('hidden');
+    function escapeCsvField(val) {
+      const str = String(val == null ? '' : val);
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function downloadRecordsCsv() {
+      const topic = getActiveTopic();
+      if (!topic) return;
+      const rows = [];
+
+      if (topic.recordMode === 'weekly') {
+        rows.push(['星期', '項目'].map(escapeCsvField).join(','));
+        DAYS_OF_WEEK.forEach((dayName, idx) => {
+          const entries = topic.weeklyLog[idx] || [];
+          if (entries.length === 0) {
+            rows.push([dayName, ''].map(escapeCsvField).join(','));
+          } else {
+            entries.forEach(entry => {
+              rows.push([dayName, formatEntryForPlainText(entry)].map(escapeCsvField).join(','));
+            });
+          }
+        });
+      } else if (topic.recordMode === 'single') {
+        rows.push(['序號', '項目'].map(escapeCsvField).join(','));
+        (topic.singleLog || []).forEach((entry, idx) => {
+          rows.push([idx + 1, formatEntryForPlainText(entry)].map(escapeCsvField).join(','));
+        });
+      } else if (topic.recordMode === 'custom') {
+        rows.push(['分類', '項目'].map(escapeCsvField).join(','));
+        (topic.customCategories || []).forEach(cat => {
+          const entries = cat.entries || [];
+          if (entries.length === 0) {
+            rows.push([cat.name, ''].map(escapeCsvField).join(','));
+          } else {
+            entries.forEach(entry => {
+              rows.push([cat.name, formatEntryForPlainText(entry)].map(escapeCsvField).join(','));
+            });
+          }
+        });
+      }
+
+      // Add UTF-8 BOM so Excel opens Traditional Chinese cleanly
+      const csvContent = '\uFEFF' + rows.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${topic.title}_紀錄清單_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載 CSV 表格檔！', '📊');
     }
 
     function renderEmojiPicker() {
@@ -4238,6 +5125,13 @@
       `).join('');
     }
 
+    function toggleModalEmojiPopover(e) {
+      if (e) e.stopPropagation();
+      closeAllDropdowns('modalEmojiPopover');
+      const pop = document.getElementById('modalEmojiPopover');
+      if (pop) pop.classList.toggle('hidden');
+    }
+
     function selectModalEmoji(emoji, e) {
       if (e) e.stopPropagation();
       selectedModalEmoji = emoji;
@@ -4249,9 +5143,9 @@
       selectedModalPoolMode = mode;
       document.querySelectorAll('.pool-mode-btn').forEach(btn => {
         if (btn.getAttribute('data-pool-mode') === mode) {
-          btn.className = 'pool-mode-btn flex flex-col items-start p-3 rounded-2xl border-2 border-primary bg-white text-left transition-all shadow-2xs';
+          btn.className = 'pool-mode-btn flex flex-col items-start p-3 rounded-2xl border-2 border-primary bg-blush/35 hover:bg-blush/60 text-left transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:border-primary';
         } else {
-          btn.className = 'pool-mode-btn flex flex-col items-start p-3 rounded-2xl border-2 border-borderSoft bg-white/70 hover:bg-white text-left transition-all';
+          btn.className = 'pool-mode-btn flex flex-col items-start p-3 rounded-2xl border-2 border-borderSoft bg-white/80 hover:bg-blush/55 text-left transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:border-primary';
         }
       });
     }
@@ -4260,9 +5154,9 @@
       selectedModalRecordMode = mode;
       document.querySelectorAll('.record-mode-btn').forEach(btn => {
         if (btn.getAttribute('data-mode') === mode) {
-          btn.className = 'record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-primary bg-white text-center transition-all shadow-2xs';
+          btn.className = 'record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-primary bg-blush/35 hover:bg-blush/60 text-center transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:border-primary';
         } else {
-          btn.className = 'record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-borderSoft bg-white/70 hover:bg-white text-center transition-all';
+          btn.className = 'record-mode-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-borderSoft bg-white/80 hover:bg-blush/55 text-center transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:border-primary';
         }
       });
     }
@@ -4418,9 +5312,48 @@
 
     // ==================== CUSTOM CONFIRMATION & TOAST ====================
     function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmIcon').textContent = '🤔';
+      document.getElementById('confirmIcon').className = 'w-12 h-12 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center text-2xl mx-auto';
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmMessage').textContent = message;
-      confirmCallback = onConfirm;
+      document.getElementById('confirmActionsRow').innerHTML = `
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-cocoa text-sm font-bold">先不要</button>
+        <button id="confirmYesBtn" class="flex-1 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold shadow-xs">確定執行</button>
+      `;
+      document.getElementById('confirmYesBtn').onclick = () => {
+        if (typeof onConfirm === 'function') onConfirm();
+        closeConfirmModal();
+      };
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openChoiceConfirmModal(title, message, onAppend, onOverwrite) {
+      document.getElementById('confirmIcon').innerHTML = `
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="9" x2="20" y2="9"/>
+          <line x1="4" y1="15" x2="20" y2="15"/>
+          <line x1="10" y1="3" x2="8" y2="21"/>
+          <line x1="16" y1="3" x2="14" y2="21"/>
+        </svg>
+      `;
+      document.getElementById('confirmIcon').className = 'w-12 h-12 rounded-2xl bg-blush text-primaryDark flex items-center justify-center mx-auto';
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      document.getElementById('confirmActionsRow').innerHTML = `
+        <button onclick="closeConfirmModal()" class="px-3.5 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-cocoa text-xs font-bold">取消</button>
+        <button id="confirmAppendBtn" class="flex-1 py-2.5 rounded-2xl bg-primary hover:bg-primaryDark text-white text-xs font-bold shadow-xs">保留項目</button>
+        <button id="confirmOverwriteBtn" class="flex-1 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold">刪除項目</button>
+      `;
+      document.getElementById('confirmAppendBtn').onclick = () => {
+        if (typeof onAppend === 'function') onAppend();
+        closeConfirmModal();
+      };
+      document.getElementById('confirmOverwriteBtn').onclick = () => {
+        if (typeof onOverwrite === 'function') onOverwrite();
+        closeConfirmModal();
+      };
       const modal = document.getElementById('confirmModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -4432,13 +5365,6 @@
       modal.classList.remove('flex');
       confirmCallback = null;
     }
-
-    document.getElementById('confirmYesBtn').addEventListener('click', () => {
-      if (typeof confirmCallback === 'function') {
-        confirmCallback();
-      }
-      closeConfirmModal();
-    });
 
     let toastTimer = null;
     function showToast(msg, icon = '✨') {
@@ -4495,7 +5421,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `小幸運抽抽樂備份_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `小幸運記錄本備份_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('已下載備份檔案！', '💾');
@@ -4512,7 +5438,7 @@
             appState = {
               colorTheme: imported.colorTheme || 'peach',
               soundEnabled: typeof imported.soundEnabled === 'boolean' ? imported.soundEnabled : true,
-              poolItemSize: typeof imported.poolItemSize === 'number' ? Math.min(4, Math.max(1, imported.poolItemSize)) : 4,
+              poolItemSize: typeof imported.poolItemSize === 'number' ? Math.min(4, Math.max(1, imported.poolItemSize)) : 1,
               recordItemSize: typeof imported.recordItemSize === 'number' ? Math.min(4, Math.max(1, imported.recordItemSize)) : 1,
               activeTopicId: null,
               pinnedTopicId: imported.pinnedTopicId || null,
@@ -4553,16 +5479,25 @@
     // ==================== INITIALIZE ON LOAD ====================
     let resizePreviewTimer = null;
     window.addEventListener('resize', () => {
+      positionRecordVersionPopover();
       if (resizePreviewTimer) clearTimeout(resizePreviewTimer);
       resizePreviewTimer = setTimeout(() => {
         const topic = getActiveTopic();
         if (topic) {
+          renderDrawModeToggle(topic.excludeDrawn);
+          renderAutoLogToggle(topic.autoLog);
+          if (topic.poolMode === 'combo') renderComboShowCatToggle(topic.comboShowCategory);
           renderRecordsArea(topic);
+          positionRecordVersionPopover();
         } else {
           renderHomePinnedRecords();
         }
       }, 160);
     });
+
+    window.addEventListener('scroll', () => {
+      positionRecordVersionPopover();
+    }, true);
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
